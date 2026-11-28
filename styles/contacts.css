@@ -156,7 +156,12 @@
 }
 
 @media (min-width: 951px) {
+    .contacts-section {
+        flex: 2 1 0;
+    }
+
     .contact-details {
+        flex: 3 1 0;
         overflow-x: clip;
     }
 
