@@ -155,6 +155,17 @@
     transform: var(--slide-in);
 }
 
+@media (min-width: 951px) {
+    .contact-details {
+        overflow-x: clip;
+    }
+
+    .detailed-contact {
+        position: absolute;
+        inset: var(--zero);
+    }
+}
+
 .profile-badge-large {
     display: var(--flex);
     justify-content: var(--center);
