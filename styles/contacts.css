@@ -152,7 +152,7 @@
 }
 
 .animation-right {
-    transform: translateX(var(--slide-in));
+    transform: var(--slide-in);
 }
 
 .profile-badge-large {
