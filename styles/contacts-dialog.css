@@ -146,6 +146,64 @@ dialog[open]::backdrop {
     }
 }
 
+@media(max-width: 950px) {
+    .add-contact-dialog {
+        top: calc(var(--header-height) + 8px);
+        right: 8px;
+        bottom: 96px;
+        left: 8px;
+        width: auto;
+        max-width: none;
+        height: auto;
+        margin: var(--zero);
+        border-radius: 24px;
+    }
+
+    .add-contact-dialog .dialog-header {
+        position: relative;
+        height: 43%;
+        flex-shrink: 0;
+    }
+
+    .add-contact-dialog .close-dialog-button {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        margin: var(--zero);
+    }
+
+    .add-contact-dialog .dialog-header-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--full);
+        transform: translate(-50%, -50%);
+    }
+
+    .add-contact-dialog .logo-header {
+        display: var(--none-attribute);
+    }
+
+    .add-contact-dialog .dialog-main {
+        height: auto;
+        min-height: 0;
+    }
+
+    .add-contact-dialog .badge-image-container {
+        position: absolute;
+        top: 43%;
+        left: 50%;
+        z-index: 1;
+        margin: var(--zero);
+        transform: translate(-50%, -50%);
+    }
+
+    .add-contact-dialog .contact-form {
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
 .contact-form {
     display: var(--flex);
     flex-direction: var(--column-direction);
