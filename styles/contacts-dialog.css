@@ -49,6 +49,12 @@ dialog {
   }
 }
 
+@media (max-width: 950px) {
+  .add-contact-dialog, .edit-contact-dialog:open {
+    border-radius: var(--dialog-border-radius);
+  }
+}
+
 dialog[open]::backdrop {
   background-color: rgba(255, 255, 255, 0.5);
 }
@@ -155,7 +161,7 @@ dialog[open]::backdrop {
     height: auto;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
   }
 
   .dialog-header {
