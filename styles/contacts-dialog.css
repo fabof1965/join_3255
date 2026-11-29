@@ -141,7 +141,7 @@ dialog[open]::backdrop {
     margin-top: var(--zero);
     position: fixed;
     left: 50%;
-    top: 33%;
+    top: 35%;
     transform: translate(-50%, -50%);
   }
 }
@@ -155,7 +155,7 @@ dialog[open]::backdrop {
     width: auto;
     height: auto;
     margin: var(--zero);
-    border-radius: 24px;
+    border-radius: var( --dialog-border-radius);
   }
 
   .dialog-header {
@@ -199,7 +199,6 @@ dialog[open]::backdrop {
 
   .contact-form {
     min-height: 0;
-    overflow-y: auto;
   }
 
   .data-input-area {
@@ -242,36 +241,45 @@ dialog[open]::backdrop {
   }
 }
 
-/* @media (max-width: 950px) {
-  body:has(#add-contact-dialog[open]) .btn-new-contact {
-    visibility: hidden;
+@media (min-width: 600px) and (max-width: 950px) {
+  .add-contact-dialog, .edit-contact-dialog {
+    top: var(--header-height);
+    bottom: 90px;
+    width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
+    height: auto;
+    margin: var(--zero);
+    border-radius: var( --dialog-border-radius);
   }
 
-  body:has(#add-contact-dialog[open]) #contacts {
-    overflow: hidden;
-    scrollbar-width: none;
+  .add-contact-dialog {
+    left: 50%;
+    right: auto;
   }
 
-  body:has(#add-contact-dialog[open]) #contacts::-webkit-scrollbar {
-    display: none;
+  .edit-contact-dialog {
+    right: 50%;
+    left: auto;
   }
-} */
 
-@media (max-width: 950px) and (min-height: 520px) {
-  .add-contact-dialog,
-  .add-contact-dialog .contact-form {
-    overflow: hidden;
-  }
-}
-
-@media (min-width: 951px) {
   .add-contact-dialog[open] {
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    box-shadow: var(--task-card-box-shadow);
+    transform: translateX(-50%);
+
+    @starting-style {
+      transform: translateX(100%);
+    }
   }
 
-  #add-contact-dialog[open]::backdrop {
-    background-color: var(--add-task-backdrop-color);
+  .edit-contact-dialog[open] {
+    transform: translateX(50%);
+
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+
+  .add-contact-dialog .contact-form,
+  .edit-contact-dialog .contact-form {
+    overflow-y: auto;
   }
 }
 

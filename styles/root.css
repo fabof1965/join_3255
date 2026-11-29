@@ -140,6 +140,7 @@
   /*dialog*/
   --dialog-right-edge-border-radius: 32px var(--zero) var(--zero) 32px;
   --dialog-left-edge-border-radius: var(--zero) 32px 32px var(--zero);
+  --dialog-border-radius: 32px;
 
   /*summary*/
   --summary-card-border-radius: calc(var(--element-design-border-radius) * 2);
