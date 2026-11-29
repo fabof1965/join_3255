@@ -56,7 +56,7 @@
   --margin-medium: clamp(24px, calc(21.714px + 0.714vw), 32px);
 
   /*width and max-width*/
-  --logo-width: clamp(80px, calc(70px + 3.125vw), 115px);
+  --logo-width: clamp(70px, calc(47.143px + 7.143vw), 150px);
   --logo-half-width: calc(var(--logo-width) / 2);
   --content-limit-margin: 0 auto 0 0;
   --page-max-width: 1440px;
@@ -138,8 +138,9 @@
   --task-card-border-radius: calc(var(--element-design-border-radius) * 2.5);
 
   /*dialog*/
-  --dialog-right-edge-border-radius: 32px var(--zero) var(--zero) 32px;
-  --dialog-left-edge-border-radius: var(--zero) 32px 32px var(--zero);
+  --dialog-border-radius: 32px;
+  --dialog-right-edge-border-radius: var(--dialog-border-radius) var(--zero) var(--zero) var(--dialog-border-radius);
+  --dialog-left-edge-border-radius: var(--zero) var(--dialog-border-radius) var(--dialog-border-radius) var(--zero);
 
   /*summary*/
   --summary-card-border-radius: calc(var(--element-design-border-radius) * 2);

@@ -1,194 +1,362 @@
 /* dialog */
 dialog {
-    flex-direction: var(--column-direction);
-    justify-content: space-between;
-    border: var(--none-attribute);
-    height: 100dvh;
-    width: var(--full);
-    max-width: 500px;
-    position: fixed;
-    top: var(--zero);
-    box-shadow: var(--none-attribute);
-    transition: display 300ms allow-discrete,
-                opacity 300ms ease-in-out,
-                overlay 300ms allow-discrete,
-                transform 300ms ease-in-out;
+  flex-direction: var(--column-direction);
+  justify-content: space-between;
+  border: var(--none-attribute);
+  height: 100dvh;
+  width: var(--full);
+  max-width: 500px;
+  position: fixed;
+  top: var(--zero);
+  box-shadow: var(--none-attribute);
+  transition:
+    display 300ms allow-discrete,
+    opacity 300ms ease-in-out,
+    overlay 300ms allow-discrete,
+    transform 300ms ease-in-out;
 }
 
-.add-contact-dialog{
-    transform: translateX(100%);
-    border-radius: var(--dialog-right-edge-border-radius);
-    right: var(--zero);
-    left: auto;
+.add-contact-dialog {
+  transform: translateX(100%);
+  border-radius: var(--dialog-right-edge-border-radius);
+  right: var(--zero);
+  left: auto;
 }
 
 .add-contact-dialog[open] {
-    display: var(--flex);
-    transform: translateX(var(--zero));
+  display: var(--flex);
+  transform: translateX(var(--zero));
 
-    @starting-style {
-        transform: translateX(100%);
-    }
+  @starting-style {
+    transform: translateX(100%);
+  }
 }
 
 .edit-contact-dialog {
-    border-radius: var(--dialog-left-edge-border-radius);
-    right: auto;
-    left: var(--zero);
-    transform: translateX(-100%);
+  border-radius: var(--dialog-left-edge-border-radius);
+  right: auto;
+  left: var(--zero);
+  transform: translateX(-100%);
 }
 
 .edit-contact-dialog[open] {
-    display: var(--flex);
-    border-radius: var(--dialog-left-edge-border-radius);
-    transform: translateX(var(--zero));
+  display: var(--flex);
+  border-radius: var(--dialog-left-edge-border-radius);
+  transform: translateX(var(--zero));
 
-    @starting-style {
-        transform: translateX(-100%);
-    }
+  @starting-style {
+    transform: translateX(-100%);
+  }
 }
 
 dialog[open]::backdrop {
-    background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 .dialog-header {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    width: var(--full);
-    background-color: var(--primary-color);
-    align-items: var(--center);
-    height: 33%;
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  width: var(--full);
+  background-color: var(--primary-color);
+  align-items: var(--center);
+  height: 33%;
 }
 
 .dialog-header-content {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    align-items: var(--center);
-    max-height: var(--full);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  align-items: var(--center);
+  max-height: var(--full);
 }
 
 .dialog-hedaline-wrapper {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    align-items: var(--center);
-    color: var(--white-color);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  align-items: var(--center);
+  color: var(--white-color);
 }
 
 .dialog-headline {
-    font-size: var(--large-font-size);
+  font-size: var(--large-font-size);
 }
 
 .dialog-subheading {
-    font-size: var(--small-font-size);
+  font-size: var(--small-font-size);
 }
 
 .close-dialog-button {
-    margin-top: calc(var(--margin-medium) /2);
-    margin-right: calc(var(--margin-medium) /2);
-    display: var(--flex);
-    justify-content: var(--center);
-    align-items: var(--center);
-    border-radius: var(--border-radius-circular);
-    background-color: transparent;
-    margin-left: auto;
-    border: var(--none-attribute);
-
+  margin-top: calc(var(--margin-medium) / 2);
+  margin-right: calc(var(--margin-medium) / 2);
+  display: var(--flex);
+  justify-content: var(--center);
+  align-items: var(--center);
+  border-radius: var(--border-radius-circular);
+  background-color: transparent;
+  margin-left: auto;
+  border: var(--none-attribute);
 }
 
 .close-dialog-button:hover {
-    background-color: var(--close-btn-hover-color);
+  background-color: var(--close-btn-hover-color);
 }
 
 .close-dialog-button:focus-visible {
-    border: 2px solid var(--white-color);
-    background-color: var(--close-btn-hover-color);
+  border: 2px solid var(--white-color);
+  background-color: var(--close-btn-hover-color);
 }
 
 .logo-header {
-    width: 25%;
-    max-width: 80px;
-    min-width: 60px;
-    aspect-ratio: 1;
+  width: 25%;
+  max-width: 80px;
+  min-width: 60px;
+  aspect-ratio: 1;
 }
 
 .dialog-main {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    flex: 1;
-    height: 66%;
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  flex: 1;
+  height: 66%;
 }
 
 .badge-image-container,
 .edit-badge-image-container {
-    display: var(--flex);
-    justify-content: var(--center);
-    align-items: var(--center);
-    margin: 16px auto  auto;
-    background-color: var(--badge-dialog-background-color);
-    border-radius: var(--border-radius-circular);
-    width: 80px;
-    height: 80px;
+  display: var(--flex);
+  justify-content: var(--center);
+  align-items: var(--center);
+  margin: 16px auto auto;
+  background-color: var(--badge-dialog-background-color);
+  border-radius: var(--border-radius-circular);
+  width: 80px;
+  height: 80px;
 }
 
 .badge-image-container svg {
-    width: 60%;
+  width: 60%;
 }
 
-@media(max-width: 600px) {
-    .badge-image-container,
-    .edit-badge-image-container {
-        margin-top: var(--zero);
-        position: fixed;
-        left: 50%;
-        top: 33%;
-        transform: translate(-50%, -50%);
+@media (max-width: 950px) {
+  .edit-badge-image-container {
+    margin-top: var(--zero);
+    position: fixed;
+    left: 50%;
+    top: 37%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 950px) {
+  .add-contact-dialog, .edit-contact-dialog {
+    top: var(--header-height);
+    right: var(--padding-left-right);
+    bottom: 90px;
+    left: var(--padding-left-right);
+    width: auto;
+    height: auto;
+    margin: var(--zero);
+    border-radius: var(--dialog-border-radius);
+  }
+
+  .dialog-header {
+    position: relative;
+    height: max(80px, min(43%, calc(100dvh - 486px)));
+    flex-shrink: 0;
+    border-top-left-radius: var(--dialog-border-radius);
+    border-top-right-radius: var(--dialog-border-radius);
+  }
+
+  .close-dialog-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    margin: var(--zero);
+  }
+
+  .dialog-header-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--full);
+    transform: translate(-50%, -50%);
+  }
+
+  .logo-header {
+    display: var(--none-attribute);
+  }
+
+  .dialog-main {
+    height: auto;
+    min-height: 0;
+  }
+
+  .badge-image-container {
+    position: absolute;
+    top: max(80px, min(43%, calc(100dvh - 486px)));
+    left: 50%;
+    z-index: 1;
+    margin: var(--zero);
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-form {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .data-input-area {
+    margin-top: 36px;
+  }
+
+  .add-contact-dialog .btn-container {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 600px) {
+  .dialog-header-content {
+    top: 35%;
+  }
+
+  .badge-image-container {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 560px) {
+  .data-input-area {
+    gap: 8px;
+  }
+
+  .btn-container {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 520px) {
+  .data-input-area {
+    margin-top: 16px;
+  }
+
+  .btn-container {
+    margin-top: 2px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 950px) {
+  .add-contact-dialog, .edit-contact-dialog {
+    top: var(--header-height);
+    bottom: 90px;
+    width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
+    height: auto;
+    margin: var(--zero);
+    border-radius: var(--dialog-border-radius);
+  }
+
+  .add-contact-dialog {
+    left: 50%;
+    right: auto;
+  }
+
+  .edit-contact-dialog {
+    right: 50%;
+    left: auto;
+  }
+
+  .add-contact-dialog[open] {
+    transform: translateX(-50%);
+
+    @starting-style {
+      transform: translateX(100%);
     }
+  }
+
+  .edit-contact-dialog[open] {
+    transform: translateX(50%);
+
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+
+  .add-contact-dialog .contact-form,
+  .edit-contact-dialog .contact-form {
+    overflow-y: auto;
+  }
 }
 
 .contact-form {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    align-items: var(--center);
-    max-width: var(--none-attribute);
-    flex: 1;
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  align-items: var(--center);
+  max-width: var(--none-attribute);
+  flex: 1;
 }
 
 .data-input-area {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    align-items: var(--center);
-    flex: 1;
-    justify-content: var(--center);
-    height: var(--full);
-    gap: var(--gap-medium);
-    width: calc(var(--full) * 0.9);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  align-items: var(--center);
+  flex: 1;
+  justify-content: var(--center);
+  height: var(--full);
+  gap: var(--gap-medium);
+  width: calc(var(--full) * 0.9);
+  max-width: 420px;
 }
 
 .input-wrapper {
-    display: var(--flex);
-    align-items: var(--center);
-    flex-direction: var(--column-direction);
-    width: var(--full);
+  display: var(--flex);
+  align-items: var(--center);
+  flex-direction: var(--column-direction);
+  width: var(--full);
+  min-width: 0;
 }
 
 input {
-    width: var(--full);
-    border: var(--none-attribute);
+  width: var(--full);
+  border: var(--none-attribute);
 }
 
 .btn-container {
-    display: var(--flex);
-    flex-direction: row-reverse;
-    justify-content: var(--center);
-    align-items: var(--center);
-    gap: var(--gap-between-buttons);
-    width: var(--full);
-    margin: var(--margin-medium) var(--zero);
+  display: var(--flex);
+  flex-direction: row-reverse;
+  justify-content: var(--center);
+  align-items: var(--center);
+  gap: var(--gap-between-buttons);
+  width: calc(var(--full) * 0.9);
+  max-width: 420px;
+  margin: var(--margin-medium) var(--zero);
 }
 
 .cancel-btn,
 .create-contact-btn {
+  display: var(--flex);
+  justify-content: var(--center);
+  align-items: var(--center);
+  gap: var(--gap-small);
+  border-radius: var(--element-design-border-radius);
+  color: var(--guest-login-button-text-color);
+  font-size: var(--small-font-size);
+  border: var(--guest-login-button-border);
+}
+
+@media (max-width: 950px) {
+  .cancel-btn {
+    display: var(--none-attribute);
+  }
+}
+
+.trash-btn {
+  display: var(--none-attribute);
+}
+
+@media (max-width: 500px) {
+  .cancel-btn {
+    display: var(--none-attribute);
+  }
+
+  .trash-btn {
     display: var(--flex);
     justify-content: var(--center);
     align-items: var(--center);
@@ -197,82 +365,58 @@ input {
     color: var(--guest-login-button-text-color);
     font-size: var(--small-font-size);
     border: var(--guest-login-button-border);
-}
+  }
 
-@media(max-width: 950px) {
-    .cancel-btn {
-        display: var(--none-attribute);
-    }
-}
-
-.trash-btn {
-    display: var(--none-attribute);
-}
-
-@media(max-width:500px) {
-    .cancel-btn {
-        display: var(--none-attribute);
-    }
-
-    .trash-btn {
-        display: var(--flex);
-        justify-content: var(--center);
-        align-items: var(--center);
-        gap: var(--gap-small);
-        border-radius: var(--element-design-border-radius);
-        color: var(--guest-login-button-text-color);
-        font-size: var(--small-font-size);
-        border: var(--guest-login-button-border);
-    }
-
-    .trash-btn:hover {
-        color: var(--primary-color);
-        border: 2px solid var(--primary-color);
-    }
+  .trash-btn:hover {
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+  }
 }
 
 .create-contact-btn {
-    background-color: var(--primary-color);
-    color: var(--white-color);
-    border: var(--none-attribute);
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  border: var(--none-attribute);
 }
 
 .cancel-svg {
-    fill: var(--menu-color);
-    stroke: var(--menu-color);
+  fill: var(--menu-color);
+  stroke: var(--menu-color);
 }
 
-.cancel-btn:hover, .cancel-btn:focus-visible {
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+.cancel-btn:hover,
+.cancel-btn:focus-visible {
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
 
-    .cancel-svg {
-        fill: var(--primary-color);
-        stroke: var(--primary-color);
-    }
+  .cancel-svg {
+    fill: var(--primary-color);
+    stroke: var(--primary-color);
+  }
 }
-
 
 .add-contact-content {
-    display: var(--flex);
-    border-bottom: var(--login-input-border-bottom);
-    width: var(--full);
-    padding: var(--input-wrapper-padding);
+  display: var(--flex);
+  border-bottom: var(--login-input-border-bottom);
+  width: var(--full);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--input-wrapper-padding);
 }
 
 /* error-msg */
 
 .visibility-hidden {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 .error-msg {
-    color: var(--red-color);
-    width: var(--full);
-    padding-left: 16px;
-    height: 1rem;
+  color: var(--red-color);
+  width: var(--full);
+  padding-left: 16px;
+  height: 1rem;
 }
 
 .add-contact-content.error-message-border-bottom {
-    border-bottom: var(--error-message-border-bottom);
+  border-bottom: var(--error-message-border-bottom);
 }

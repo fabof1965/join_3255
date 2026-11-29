@@ -55,7 +55,6 @@
   bottom: 25%;
   position: fixed;
   border: var(--none-attribute);
-
   background-color: var(--active-menu-color);
   color: var(--white-color);
   animation: slide-in-from-bottom 300ms ease-out;

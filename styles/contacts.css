@@ -1,339 +1,355 @@
 .contacts-section {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    gap: var(--gap-medium);
-    padding: var(--padding-top-bottom) var(--zero) var(--zero) var(--zero);
-    box-shadow: 1px var(--zero) var(--zero) rgba(var(--zero), var(--zero), var(--zero), 0.1);
-    position: relative;
-    width: var(--full);
-    height: calc(100dvh - var(--header-height));
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  gap: var(--gap-medium);
+  padding: var(--padding-top-bottom) var(--zero) var(--zero) var(--zero);
+  box-shadow: 1px var(--zero) var(--zero)
+    rgba(var(--zero), var(--zero), var(--zero), 0.1);
+  position: relative;
+  width: var(--full);
+  height: calc(100dvh - var(--header-height));
 }
 
-@media(max-width: 950px) {
-    .contacts-section {
-        flex: 1;
-        padding: var(--zero);
-    }
+@media (max-width: 950px) {
+  .contacts-section {
+    flex: 1;
+    padding: var(--zero);
+  }
 }
 
 .btn-new-contact {
-    position: relative;
-    display: var(--flex);
-    gap: var(--gap-medium);
-    align-items: var(--center);
-    justify-content: var(--center);
-    background-color: var(--primary-color);
-    color: var(--white-color);
-    margin: var(--zero) var(--padding-left-right) var(--zero) var(--padding-left-right);
-    anchor-name: --popover-anchor;
+  position: relative;
+  display: var(--flex);
+  gap: var(--gap-medium);
+  align-items: var(--center);
+  justify-content: var(--center);
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  margin: var(--zero) var(--padding-left-right) var(--zero)
+    var(--padding-left-right);
+  anchor-name: --popover-anchor;
 }
 
-@media(max-width: 950px) {
-    .btn-new-contact {
-        position: fixed;
-        width: calc(var(--back-btn-image-dimensions) * 1.75);
-        height: calc(var(--back-btn-image-dimensions) * 1.75);
-        bottom: 16dvh;
-        right: var(--padding-left-right);
-        z-index: 10;
-        margin: var(--zero);
-    }
+@media (max-width: 950px) {
+  .btn-new-contact {
+    position: fixed;
+    width: calc(var(--back-btn-image-dimensions) * 1.75);
+    height: calc(var(--back-btn-image-dimensions) * 1.75);
+    bottom: 16dvh;
+    right: var(--padding-left-right);
+    z-index: 10;
+    margin: var(--zero);
+  }
 
-    .btn-new-contact>span {
-        display: var(--none-attribute);
-    }
+  .btn-new-contact > span {
+    display: var(--none-attribute);
+  }
 
-    .btn-new-contact>img {
-        width: var(--back-btn-image-dimensions);
-        height: var(--back-btn-image-dimensions);
-    }
+  .btn-new-contact > img {
+    width: var(--back-btn-image-dimensions);
+    height: var(--back-btn-image-dimensions);
+  }
 }
 
 #contacts {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    overflow-y: auto;
-    padding: var(--zero) var(--padding-left-right);
-
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  overflow-y: auto;
+  padding: var(--zero) var(--padding-left-right);
 }
 
-@media(max-width: 950px) {
-    #contacts {
-        height: calc(100dvh - var(--header-height) - 96px);
-    }
+@media (max-width: 950px) {
+  #contacts {
+    height: calc(100dvh - var(--header-height) - 96px);
+  }
 }
 
 .letter {
-    padding: 16px calc(var(--padding-small) + 12px);
-    font-size: 24px;
+  padding: 16px calc(var(--padding-small) + 12px);
+  font-size: 24px;
 }
 
 .seperator {
-    border-bottom: 2px solid var(--contact-seperator-color);
-    width: var(--full);
-    align-self: var(--center);
+  border-bottom: 2px solid var(--contact-seperator-color);
+  width: var(--full);
+  align-self: var(--center);
 }
 
 .contact-card {
-    display: var(--flex);
-    justify-content: flex-start;
-    align-items: var(--center);
-    gap: var(--gap-large);
-    padding: var(--padding-small);
-    font-size: var(--medium-font-size);
-    border-radius: var(--element-design-border-radius);
-    margin: 8px var(--zero);
+  display: var(--flex);
+  justify-content: flex-start;
+  align-items: var(--center);
+  gap: var(--gap-large);
+  padding: var(--padding-small);
+  font-size: var(--medium-font-size);
+  border-radius: var(--element-design-border-radius);
+  margin: 8px var(--zero);
 }
 
 .contact-card:hover {
-    background-color: var(--secondary-color);
-    cursor: pointer;
+  background-color: var(--secondary-color);
+  cursor: pointer;
 }
 
-@media(max-width: 400px) {
-    .contact-card {
-        gap: var(--gap-medium);
-    }
+@media (max-width: 400px) {
+  .contact-card {
+    gap: var(--gap-medium);
+  }
 }
 
 .profile-badge {
-    display: var(--flex);
-    justify-content: var(--center);
-    align-items: var(--center);
-    width: var(--small-user-badge-width);
-    height: var(--small-user-badge-width);
-    padding: var(--padding-small);
-    border-radius: var(--border-radius-circular);
-    border: var(--user-badge-border);
-    color: var(--white-color);
+  display: var(--flex);
+  justify-content: var(--center);
+  align-items: var(--center);
+  width: var(--small-user-badge-width);
+  height: var(--small-user-badge-width);
+  padding: var(--padding-small);
+  border-radius: var(--border-radius-circular);
+  border: var(--user-badge-border);
+  color: var(--white-color);
 }
 
 .name-and-mail {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    gap: 4px;
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  gap: 4px;
 }
 
 .name {
-    text-wrap: var(--no-text-wrap);
+  text-wrap: var(--no-text-wrap);
 }
 
 .mail {
-    color: var(--primary-color);
-    font-size: var(--small-font-size);
-    text-overflow: ellipsis;
+  color: var(--primary-color);
+  font-size: var(--small-font-size);
+  text-overflow: ellipsis;
 }
 
 .background-primary,
 .background-primary:hover {
-    background-color: var(--primary-color);
+  background-color: var(--primary-color);
 
-    .name,
-    .mail {
-        color: var(--white-color);
-    }
+  .name,
+  .mail {
+    color: var(--white-color);
+  }
 }
 
 .contact-details {
-    position: relative;
-    width: var(--full);
+  position: relative;
+  width: var(--full);
 }
 
 .detailed-contact {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    gap: var(--gap-large);
-    padding: var(--padding-top-bottom) var(--padding-left-right);
-    position: fixed;
-    top: var(--header-height);
-    transform: translateX(100%);
-    transition: transform 500ms ease-in-out;
-    width: var(--full);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  gap: var(--gap-large);
+  padding: var(--padding-top-bottom) var(--padding-left-right);
+  position: fixed;
+  top: var(--header-height);
+  transform: translateX(100%);
+  transition: transform 500ms ease-in-out;
+  width: var(--full);
 }
 
 .animation-right {
-    transform: translateX(var(--slide-in));
+  transform: var(--slide-in);
+}
+
+@media (min-width: 951px) {
+  .contacts-section {
+    flex: 2 1 0;
+  }
+
+  .contact-details {
+    flex: 3 1 0;
+    overflow-x: clip;
+  }
+
+  .detailed-contact {
+    position: absolute;
+    inset: var(--zero);
+  }
 }
 
 .profile-badge-large {
-    display: var(--flex);
-    justify-content: var(--center);
-    align-items: var(--center);
-    width: var(--large-profile-badge-dimensions);
-    height: var(--large-profile-badge-dimensions);
-    padding: var(--padding-small);
-    border-radius: var(--border-radius-circular);
-    color: var(--white-color);
-    margin: var(--content-limit-margin);
+  display: var(--flex);
+  justify-content: var(--center);
+  align-items: var(--center);
+  width: var(--large-profile-badge-dimensions);
+  height: var(--large-profile-badge-dimensions);
+  padding: var(--padding-small);
+  border-radius: var(--border-radius-circular);
+  color: var(--white-color);
+  margin: var(--content-limit-margin);
 }
 
 .detail-header {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    gap: var(--gap-medium);
-    align-items: flex-start;
-    justify-content: var(--center);
-    width: var(--full);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  gap: var(--gap-medium);
+  align-items: flex-start;
+  justify-content: var(--center);
+  width: var(--full);
 }
 
 #name-detail {
-    width: var(--full);
-    max-width: 250px;
-    white-space: normal;
-    overflow-wrap: normal;
-    hyphens: auto;
+  width: var(--full);
+  max-width: 250px;
+  white-space: normal;
+  overflow-wrap: normal;
+  hyphens: auto;
 }
 
-@media(max-width: 950px) {
-    .detailed-contact {
-        background-color: var(--white-color);
-        height: 100dvh;
-    }
+@media (max-width: 950px) {
+  .detailed-contact {
+    background-color: var(--white-color);
+    height: 100dvh;
+  }
 
-    .detail-header {
-        flex-direction: column-reverse;
-    }
+  .detail-header {
+    flex-direction: column-reverse;
+  }
 }
 
 .header-content-1 {
-    display: var(--flex);
-    gap: var(--gap-large);
-    align-items: var(--center);
+  display: var(--flex);
+  gap: var(--gap-large);
+  align-items: var(--center);
 }
 
 .header-content-2 {
-    width: var(--full);
+  width: var(--full);
 }
 
 .contact-info-headline-container {
-    display: var(--flex);
-    justify-content: space-between;
+  display: var(--flex);
+  justify-content: space-between;
 }
 
 .name-edit-delete {
-    display: var(--flex);
-    gap: var(--gap-medium);
-    flex-direction: var(--column-direction);
+  display: var(--flex);
+  gap: var(--gap-medium);
+  flex-direction: var(--column-direction);
 }
 
 .arrow-btn {
-    display: var(--none-attribute);
-    border: var(--none-attribute);
-    background-color: var(--white-color);
-    border-radius: var(--border-radius-circular);
-    width: var(--back-btn-image-dimensions);
-    height: var(--back-btn-image-dimensions);
+  display: var(--none-attribute);
+  border: var(--none-attribute);
+  background-color: var(--white-color);
+  border-radius: var(--border-radius-circular);
+  width: var(--back-btn-image-dimensions);
+  height: var(--back-btn-image-dimensions);
 }
 
-@media(max-width: 950px) {
-    .arrow-btn {
-        display: var(--flex);
-    }
+@media (max-width: 950px) {
+  .arrow-btn {
+    display: var(--flex);
+  }
 }
 
 .arrow-btn:hover,
 .arrow-btn:focus {
-    background-color: var(--secondary-color);
+  background-color: var(--secondary-color);
 }
 
 .large-text {
-    font-size: var(--large-font-size);
+  font-size: var(--large-font-size);
 }
 
 .edit-delete {
-    display: var(--flex);
-    gap: var(--gap-large);
-    ;
-    align-items: var(--center);
+  display: var(--flex);
+  gap: var(--gap-large);
+  align-items: var(--center);
 }
 
 .edit,
 .delete {
-    display: var(--flex);
-    gap: var(--gap-small);
-    align-items: var(--center);
-    border: var(--none-attribute);
-    background-color: transparent;
-    color: var(--black-color);
-    font-size: var(--small-font-size);
-
+  display: var(--flex);
+  gap: var(--gap-small);
+  align-items: var(--center);
+  border: var(--none-attribute);
+  background-color: transparent;
+  color: var(--black-color);
+  font-size: var(--small-font-size);
 }
 
-@media(max-width: 950px) {
-
-    .edit,
-    .delete {
-        display: var(--none-attribute);
-    }
+@media (max-width: 950px) {
+  .edit,
+  .delete {
+    display: var(--none-attribute);
+  }
 }
 
 .edit:hover,
 .delete:hover {
-    color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 .contact-information {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    gap: var(--gap-large);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  gap: var(--gap-large);
 }
 
 .phone-detail {
-    text-decoration: var(--none-attribute);
-    color: var(--primary-color);
+  text-decoration: var(--none-attribute);
+  color: var(--primary-color);
 }
 
 .info-headline {
-    font-size: var(--medium-font-size);
+  font-size: var(--medium-font-size);
 }
 
 .email,
 .phone {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    gap: var(--gap-small);
+  display: var(--flex);
+  flex-direction: var(--column-direction);
+  gap: var(--gap-small);
 }
 
 .phone {
-    text-decoration: var(--none-attribute);
+  text-decoration: var(--none-attribute);
 }
 
 .email-text {
-    font-size: var(--small-font-size);
-    color: var(--primary-color);
-    text-decoration: var(--none-attribute);
+  font-size: var(--small-font-size);
+  color: var(--primary-color);
+  text-decoration: var(--none-attribute);
 }
 
 #popover-menu {
-    position: fixed;
-    position-anchor: --popover-anchor;
-    top: calc(anchor(top) - 10px);
-    left: calc(anchor(left));
-    padding: var(--padding-small);
-    flex-direction: var(--column-direction);
-    border-radius: var(--element-design-border-radius) var(--element-design-border-radius) 0 var(--element-design-border-radius);
-    border: var(--none-attribute);
-    gap: var(--gap-small);
-    transition: transform 300ms ease-in-out,
-        overlay 300ms allow-discrete,
-        display 300ms allow-discrete;
-    background-color: var(--white-color);
-    box-shadow: 4px 4px 8px rgba(var(--zero), var(--zero), var(--zero), 0.75);
-    transform: translateX(100%);
+  position: fixed;
+  position-anchor: --popover-anchor;
+  top: calc(anchor(top) - 10px);
+  left: calc(anchor(left));
+  padding: var(--padding-small);
+  flex-direction: var(--column-direction);
+  border-radius: var(--element-design-border-radius)
+    var(--element-design-border-radius) 0 var(--element-design-border-radius);
+  border: var(--none-attribute);
+  gap: var(--gap-small);
+  transition:
+    transform 300ms ease-in-out,
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+  background-color: var(--white-color);
+  box-shadow: 4px 4px 8px rgba(var(--zero), var(--zero), var(--zero), 0.75);
+  transform: translateX(100%);
 
-    .edit,
-    .delete {
-        display: var(--flex);
-    }
+  .edit,
+  .delete {
+    display: var(--flex);
+  }
 }
 
-@media(max-width: 950px) {
-    #popover-menu:popover-open {
-        display: var(--flex);
-        transform: translateX(-40px);
+@media (max-width: 950px) {
+  #popover-menu:popover-open {
+    display: var(--flex);
+    transform: translateX(-40px);
 
-        @starting-style {
-            transform: translateX(100%);
-        }
+    @starting-style {
+      transform: translateX(100%);
     }
+  }
 }
