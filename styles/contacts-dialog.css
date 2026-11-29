@@ -21,6 +21,7 @@ dialog {
   border-radius: var(--dialog-right-edge-border-radius);
   right: var(--zero);
   left: auto;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
 }
 
 .add-contact-dialog[open] {
@@ -37,6 +38,7 @@ dialog {
   right: auto;
   left: var(--zero);
   transform: translateX(-100%);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
 }
 
 .edit-contact-dialog[open] {
@@ -161,7 +163,6 @@ dialog[open]::backdrop {
     height: auto;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
   }
 
   .dialog-header {
