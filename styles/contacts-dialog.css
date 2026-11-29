@@ -144,16 +144,6 @@ dialog[open]::backdrop {
 }
 
 @media (max-width: 950px) {
-  .edit-badge-image-container {
-    margin-top: var(--zero);
-    position: fixed;
-    left: 50%;
-    top: 37%;
-    transform: translate(-50%, -50%);
-  }
-}
-
-@media (max-width: 950px) {
   .add-contact-dialog, .edit-contact-dialog {
     top: var(--header-height);
     right: var(--padding-left-right);
@@ -197,7 +187,8 @@ dialog[open]::backdrop {
     min-height: 0;
   }
 
-  .badge-image-container {
+  .badge-image-container,
+  .edit-badge-image-container {
     position: absolute;
     top: max(80px, min(43%, calc(100dvh - 486px)));
     left: 50%;
@@ -225,7 +216,8 @@ dialog[open]::backdrop {
     top: 35%;
   }
 
-  .badge-image-container {
+  .badge-image-container,
+  .edit-badge-image-container {
     width: 60px;
     height: 60px;
   }
