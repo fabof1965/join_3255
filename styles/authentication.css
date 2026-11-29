@@ -36,7 +36,7 @@
   align-items: var(--center);
   width: var(--full);
   text-align: var(--center);
-  padding: var(--padding-top-bottom) var(--padding-left-right);
+  padding: var(--padding);
   font-size: var(--login-header-font-size);
 }
 
@@ -97,8 +97,6 @@
     width: var(--full);
   }
 }
-
-
 
 @keyframes fade-in {
   0% {

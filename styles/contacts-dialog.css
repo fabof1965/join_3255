@@ -155,7 +155,7 @@ dialog[open]::backdrop {
     width: auto;
     height: auto;
     margin: var(--zero);
-    border-radius: var( --dialog-border-radius);
+    border-radius: var(--dialog-border-radius);
   }
 
   .dialog-header {
@@ -248,7 +248,7 @@ dialog[open]::backdrop {
     width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
     height: auto;
     margin: var(--zero);
-    border-radius: var( --dialog-border-radius);
+    border-radius: var(--dialog-border-radius);
   }
 
   .add-contact-dialog {
