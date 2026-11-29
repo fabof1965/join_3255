@@ -168,8 +168,8 @@ dialog[open]::backdrop {
 
   .close-dialog-button {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 24px;
+    right: 24px;
     margin: var(--zero);
   }
 
