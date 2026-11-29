@@ -199,6 +199,7 @@ dialog[open]::backdrop {
   }
 
   .contact-form {
+    overflow: hidden;
     min-height: 0;
   }
 
