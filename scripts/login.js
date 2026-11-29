@@ -2,8 +2,8 @@ import { signInWithEmailAndPassword, signInAnonymously } from 'https://www.gstat
 import { ref, get } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
 import { auth, db } from "./firebaseInit.js";
 import { addSignupContent } from "./signup.js";
-import { validateEmailInput, validatePasswordInput,  } from "./signupErrors.js"
 import {showErrorMessageForLogin, hideLoginErrors} from './loginErrors.js'
+import { validateEmailInput, validatePasswordInput } from './inputValidation.js'
 
 document.addEventListener("DOMContentLoaded", () => initLoginEventListeners());
 document.getElementById('show-sign-up-btn').addEventListener('click', () => {
