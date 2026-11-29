@@ -136,12 +136,11 @@ dialog[open]::backdrop {
 }
 
 @media (max-width: 950px) {
-  .badge-image-container,
   .edit-badge-image-container {
     margin-top: var(--zero);
     position: fixed;
     left: 50%;
-    top: 35%;
+    top: 37%;
     transform: translate(-50%, -50%);
   }
 }
@@ -162,6 +161,8 @@ dialog[open]::backdrop {
     position: relative;
     height: max(80px, min(43%, calc(100dvh - 486px)));
     flex-shrink: 0;
+    border-top-left-radius: var(--dialog-border-radius);
+    border-top-right-radius: var(--dialog-border-radius);
   }
 
   .close-dialog-button {
