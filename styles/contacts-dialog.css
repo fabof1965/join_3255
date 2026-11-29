@@ -135,7 +135,7 @@ dialog[open]::backdrop {
   width: 60%;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 950px) {
   .badge-image-container,
   .edit-badge-image-container {
     margin-top: var(--zero);
@@ -147,32 +147,31 @@ dialog[open]::backdrop {
 }
 
 @media (max-width: 950px) {
-  .add-contact-dialog {
-    top: calc(var(--header-height) + 8px);
-    right: 8px;
-    bottom: 96px;
-    left: 8px;
+  .add-contact-dialog, .edit-contact-dialog {
+    top: var(--header-height);
+    right: var(--padding-left-right);
+    bottom: 90px;
+    left: var(--padding-left-right);
     width: auto;
-    max-width: none;
     height: auto;
     margin: var(--zero);
     border-radius: 24px;
   }
 
-  .add-contact-dialog .dialog-header {
+  .dialog-header {
     position: relative;
     height: max(80px, min(43%, calc(100dvh - 486px)));
     flex-shrink: 0;
   }
 
-  .add-contact-dialog .close-dialog-button {
+  .close-dialog-button {
     position: absolute;
     top: 8px;
     right: 8px;
     margin: var(--zero);
   }
 
-  .add-contact-dialog .dialog-header-content {
+  .dialog-header-content {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -180,16 +179,16 @@ dialog[open]::backdrop {
     transform: translate(-50%, -50%);
   }
 
-  .add-contact-dialog .logo-header {
+  .logo-header {
     display: var(--none-attribute);
   }
 
-  .add-contact-dialog .dialog-main {
+  .dialog-main {
     height: auto;
     min-height: 0;
   }
 
-  .add-contact-dialog .badge-image-container {
+  .badge-image-container {
     position: absolute;
     top: max(80px, min(43%, calc(100dvh - 486px)));
     left: 50%;
@@ -198,7 +197,7 @@ dialog[open]::backdrop {
     transform: translate(-50%, -50%);
   }
 
-  .add-contact-dialog .contact-form {
+  .contact-form {
     min-height: 0;
     overflow-y: auto;
   }
@@ -213,37 +212,37 @@ dialog[open]::backdrop {
 }
 
 @media (max-width: 950px) and (max-height: 600px) {
-  .add-contact-dialog .dialog-header-content {
+  .dialog-header-content {
     top: 35%;
   }
 
-  .add-contact-dialog .badge-image-container {
+  .badge-image-container {
     width: 60px;
     height: 60px;
   }
 }
 
 @media (max-width: 950px) and (max-height: 560px) {
-  .add-contact-dialog .data-input-area {
+  .data-input-area {
     gap: 8px;
   }
 
-  .add-contact-dialog .btn-container {
+  .btn-container {
     margin-bottom: 0;
   }
 }
 
 @media (max-width: 950px) and (max-height: 520px) {
-  .add-contact-dialog .data-input-area {
+  .data-input-area {
     margin-top: 16px;
   }
 
-  .add-contact-dialog .btn-container {
+  .btn-container {
     margin-top: 2px;
   }
 }
 
-@media (max-width: 950px) {
+/* @media (max-width: 950px) {
   body:has(#add-contact-dialog[open]) .btn-new-contact {
     visibility: hidden;
   }
@@ -256,7 +255,7 @@ dialog[open]::backdrop {
   body:has(#add-contact-dialog[open]) #contacts::-webkit-scrollbar {
     display: none;
   }
-}
+} */
 
 @media (max-width: 950px) and (min-height: 520px) {
   .add-contact-dialog,
