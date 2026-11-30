@@ -1,9 +1,13 @@
-const media = window.matchMedia("screen and (orientation: landscape) and (pointer: coarse) and (max-width: 980px) and (max-height: 500px");
+const media = window.matchMedia("(pointer: coarse) and (max-width: 980px) and (max-height: 500px)");
 
 document.addEventListener("DOMContentLoaded", () => {
     initLandscapeDialog();
     toggleLandscapeMode();
-})
+    document.addEventListener("focusin", toggleLandscapeMode);
+    document.addEventListener("focusout", () => {
+        window.setTimeout(toggleLandscapeMode, 0);
+    });
+});
 
 media.addEventListener("change", () => {
     toggleLandscapeMode();
@@ -14,13 +18,34 @@ media.addEventListener("change", () => {
  */
 function toggleLandscapeMode() {
     const landscapeDialog = document.getElementById("landscape-mode");
+    if (!landscapeDialog) return;
 
-    if(media.matches) {
-        landscapeDialog.showModal();
-    }
-    else if(!media.matches) {
+    const activeElement = document.activeElement;
+    const isEditing = activeElement && activeElement.matches("input, textarea, select, [contenteditable='true']");
+
+    if (media.matches && isMobileLandscape() && !isEditing) {
+        if (!landscapeDialog.open) landscapeDialog.showModal();
+    } else if (landscapeDialog.open) {
         landscapeDialog.close();
     }
+}
+
+/**
+ * Checks the physical screen orientation so the on-screen keyboard cannot
+ * make a portrait viewport appear to be in landscape mode.
+ */
+function isMobileLandscape() {
+    const screenWidth = window.screen.width;
+    const screenHeight = window.screen.height;
+    const isMobileScreen = Math.max(screenWidth, screenHeight) <= 980
+        && Math.min(screenWidth, screenHeight) <= 500;
+
+    if (!isMobileScreen) return false;
+
+    const orientationType = window.screen.orientation && window.screen.orientation.type;
+    if (orientationType) return orientationType.startsWith("landscape");
+
+    return screenWidth > screenHeight;
 }
 
 /**
