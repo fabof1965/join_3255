@@ -1,12 +1,8 @@
-const media = window.matchMedia("(pointer: coarse) and (max-width: 980px) and (max-height: 500px)");
+const media = window.matchMedia("(pointer: coarse) and (orientation: landscape)");
 
 document.addEventListener("DOMContentLoaded", () => {
     initLandscapeDialog();
     toggleLandscapeMode();
-    document.addEventListener("focusin", toggleLandscapeMode);
-    document.addEventListener("focusout", () => {
-        window.setTimeout(toggleLandscapeMode, 0);
-    });
 });
 
 media.addEventListener("change", () => {
@@ -22,7 +18,6 @@ function toggleLandscapeMode() {
 
     const activeElement = document.activeElement;
     const isTyping = activeElement && activeElement.matches("input, textarea, select, [contenteditable='true']");
-    if(isTyping) return;
     const shouldShowWarning = media.matches && isMobileLandscape() && !isTyping;
 
     if (shouldShowWarning) {
