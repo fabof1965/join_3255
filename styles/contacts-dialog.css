@@ -246,7 +246,7 @@ dialog[open]::backdrop {
 @media (min-width: 600px) and (max-width: 950px) {
   .add-contact-dialog, .edit-contact-dialog {
     top: var(--header-height);
-    bottom: 90px;
+    bottom: 64px;
     width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
     height: auto;
     margin: var(--zero);
@@ -316,6 +316,7 @@ dialog[open]::backdrop {
 input {
   width: var(--full);
   border: var(--none-attribute);
+  font-size: var(--small-font-size);
 }
 
 .btn-container {
