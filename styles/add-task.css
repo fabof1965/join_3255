@@ -162,6 +162,7 @@ textarea {
 .add-task-field small {
   color: var(--red-color);
   font-size: var(--small-font-size);
+  min-height: 22.4px;
 }
 
 .add-task-priority {

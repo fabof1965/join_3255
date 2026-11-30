@@ -1,5 +1,4 @@
 .add-task-dialog {
-  /* width: fit-content; */
   position: fixed;
   height: 100dvh;
   transform: translateX(100%);
@@ -14,6 +13,7 @@
   bottom: var(--zero);
   left: auto;
   border-radius: var(--dialog-right-edge-border-radius);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
 }
 
 .add-task-dialog[open] {
@@ -25,6 +25,31 @@
 
   @starting-style {
     transform: translateX(100%);
+  }
+}
+
+@media (min-width:320px) and (max-width: 600px) {
+  .add-task-dialog {
+    top: var(--header-height);
+    bottom: 64px;
+    width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
+    height: auto;
+    margin: var(--zero);
+    border-radius: var(--dialog-border-radius);
+  }
+
+  .add-task-dialog {
+    left: 50%;
+    right: auto;
+  }
+
+  .add-task-dialog[open] {
+    transform: translateX(-50%);
+    border-radius: var(--dialog-border-radius);
+
+    @starting-style {
+      transform: translateX(100%);
+    }
   }
 }
 
