@@ -25,8 +25,9 @@ function toggleLandscapeMode() {
 
     if (media.matches && isMobileLandscape() && !isEditing) {
         if (!landscapeDialog.open) landscapeDialog.showModal();
-    } else if (landscapeDialog.open) {
-        landscapeDialog.close();
+        else if (landscapeDialog.open) {
+            landscapeDialog.close();
+        }
     }
 }
 
