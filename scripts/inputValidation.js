@@ -38,6 +38,26 @@ export function validateEmailInput(emailInputId, errorFieldId) {
 }
 
 /**
+ * @description Validates that a required input, select, or textarea has a value.
+ * @param {string} inputId
+ * @param {string} errorFieldId
+ * @param {string|null} borderId
+ * @returns {boolean} True if the field has a value.
+ */
+export function validateRequiredInput(inputId, errorFieldId, borderId = null) {
+    const input = document.getElementById(inputId);
+    const errorField = document.getElementById(errorFieldId);
+    const valid = input.type === 'checkbox' ? input.checked : Boolean(input.value.trim());
+    const message = valid ? '' : requiredMsg;
+    errorField.textContent = message;
+    errorField.classList.toggle('visibility-hidden', !message);
+    if (borderId) {
+        document.getElementById(borderId).classList.toggle('error-message-border-bottom', Boolean(message));
+    }
+    return valid;
+}
+
+/**
  * @description Validates that the phone input is filled in.
  * @returns {boolean} True if the phone number is filled in, otherwise false.
  */
@@ -59,13 +79,13 @@ export function validatePasswordInput(inputId, passwordFieldId) {
     const value = input.value;
     let valid = Boolean(value) && value.length >= 6;
     let message = !value ? requiredMsg : valid ? '' : pwTooShortMsg;
-    if (inputId === "signup-password") {
+    if (inputId === 'signup-password') {
         const confirmInput = document.getElementById('confirm-password');
         if (confirmInput.value) validateConfirmPasswordInput();
-    } else if (inputId === "login-password"){
+    } else if (inputId === 'login-password'){
         valid = Boolean(value)
         if (value === "") message = requiredMsg;
-        if (valid ) message = "";
+        if (valid) message = '';
     }
     setInputFieldFeedback(input, passwordFieldId, message);
     return valid;

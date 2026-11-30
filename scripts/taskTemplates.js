@@ -272,7 +272,7 @@ function getTaskFormContentTemplate() {
         <label class="add-task-field add-task-title-field">
           <span class="visually-hidden">Title</span>
           <input id="taskTitleInput" name="title" type="text" placeholder="Enter a title" />
-          <small data-error="title"></small>
+          <small id="task-title-error" data-error="title"></small>
         </label>
 
         <label class="add-task-field">
@@ -283,7 +283,7 @@ function getTaskFormContentTemplate() {
         <label class="add-task-field">
           <strong>Due date</strong>
           <input id="taskDueDate" name="dueDate" type="date" />
-          <small data-error="dueDate"></small>
+          <small id="task-due-date-error" data-error="dueDate"></small>
         </label>
 
         <fieldset class="add-task-priority">
@@ -322,7 +322,7 @@ function getTaskFormContentTemplate() {
             <option>User Story</option>
             <option>Technical Task</option>
           </select>
-          <small data-error="category"></small>
+          <small id="task-category-error" data-error="category"></small>
         </label>
 
         <label class="add-task-field">
