@@ -16,7 +16,7 @@ const EDIT_CONTACT_FIELD_IDS = {
 /**
  * @description Checks whether the name, email or phone field of the contact form is blank
  * or the email has an invalid format, and shows the matching error message for each field.
- * @param {Object} contact - The contact data entered in the form. 
+ * @param {Object} contact - The contact data entered in the form.
  * @param {string} contact.name - Name of the contact.
  * @param {string} contact.email - Email of the contact.
  * @param {string} contact.phone - Phone number of the contact.
@@ -78,14 +78,14 @@ function emailIsInvalidFeedback(value, errorID, borderID) {
 }
 
 /**
- * @description Checks whether a contact has the same name, email address, or phone number 
- * and show or hides the matching error message. 
- * @param {Object<string, Object>|null} allJoinContacts - All contacts from firebase. 
+ * @description Checks whether a contact has the same name, email address, or phone number
+ * and show or hides the matching error message.
+ * @param {Object<string, Object>|null} allJoinContacts - All contacts from firebase.
  * @param {string} field - Name of the contact property to compare.
  * @param {string} value - The value entered by the user.
  * @param {string} ownId - ID of the edited contact.
  * @param {string} errorID - ID of the element that displays the error message.
- * @param {string} borderID - ID of the element whose border is marked as invalid. 
+ * @param {string} borderID - ID of the element whose border is marked as invalid.
  * @param {string} existsMsg - Error message shown if the value already exists.
  * @returns {boolean} True if another contact already uses this value, otherwise false.
  */
@@ -133,7 +133,7 @@ function setErrEventListeners() {
  */
 function hideContactErrMsg(event) {
     const wrapper = event.currentTarget.closest('.input-wrapper');
-    wrapper.querySelector('.add-contact-content').classList.remove('error-message-border-bottom');
+    wrapper.querySelector('.input-content-container').classList.remove('error-message-border-bottom');
     const errMsg = wrapper.querySelector('.error-msg');
     if (errMsg) errMsg.classList.add('visibility-hidden');
 }
@@ -142,7 +142,7 @@ function hideContactErrMsg(event) {
  * @description Resets the error messages from the add-contact-dialog.
  */
 function resetContactFormErrors() {
-    const border = document.querySelectorAll('.add-contact-content');
+    const border = document.querySelectorAll('.input-content-container');
     border.forEach(borderColor => {
         borderColor.classList.remove('error-message-border-bottom');
     });

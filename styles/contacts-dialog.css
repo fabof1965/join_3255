@@ -395,7 +395,7 @@ input {
   }
 }
 
-.add-contact-content {
+.input-content-container {
   display: var(--flex);
   border-bottom: var(--login-input-border-bottom);
   width: var(--full);
@@ -417,6 +417,6 @@ input {
   height: 1rem;
 }
 
-.add-contact-content.error-message-border-bottom {
+.input-content-container.error-message-border-bottom {
   border-bottom: var(--error-message-border-bottom);
 }
