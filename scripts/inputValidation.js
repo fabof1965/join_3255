@@ -2,6 +2,7 @@ import { setLoginErrorText } from "./loginErrors.js";
 
 const requiredMsg = "This field is required.";
 const invalidEmailMsg = "Please enter a valid email address.";
+const invalidPhoneMsg = "Please enter a valid phone number.";
 const pwTooShortMsg = "Password should be at least 6 characters.";
 const pwMismatchMsg = "Passwords do not match.";
 
@@ -32,6 +33,19 @@ export function validateEmailInput(emailInputId, errorFieldId) {
     const value = input.value.trim();
     const valid = Boolean(value) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     const message = !value ? requiredMsg : valid ? '' : invalidEmailMsg;
+    setInputFieldFeedback(input, errorFieldId, message);
+    return valid;
+}
+
+/**
+ * @description Validates that the phone input is filled in.
+ * @returns {boolean} True if the phone number is filled in, otherwise false.
+ */
+export function validatePhoneInput(phoneInputId, errorFieldId) {
+    const input = document.getElementById(phoneInputId);
+    const value = input.value.trim();
+    const valid = /^\+?(?=(?:\D*\d){7,15}\D*$)[\d\s()./-]+$/.test(value);
+    const message = !value ? requiredMsg : valid ? '' : invalidPhoneMsg;
     setInputFieldFeedback(input, errorFieldId, message);
     return valid;
 }
