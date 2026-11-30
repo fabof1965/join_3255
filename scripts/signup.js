@@ -2,10 +2,11 @@ import { createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebase
 import { ref, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
 import { auth, db } from "./firebaseInit.js";
 import { initLoginEventListeners, initPasswordToggleEventListeners } from './login.js';
-import { initRegistrationInputEventListeners, setEmailExistsFeedback, acceptPrivacyPolicy, resetPrivacyPolicyCheckboxError, validateNameInput, validateEmailInput, validatePasswordInput, validateConfirmPasswordInput } from './signupErrors.js'
+import { initRegistrationInputEventListeners, setEmailExistsFeedback, acceptPrivacyPolicy, resetPrivacyPolicyCheckboxError } from './signupErrors.js'
+import { validateNameInput, validateEmailInput, validatePasswordInput, validateConfirmPasswordInput, validateRequiredInput } from './inputValidation.js'
 
 document.getElementById("checkbox").addEventListener("keyup", (event) => {
-    handleChackboxChangeOnEnter(event);
+    handleCheckboxChangeOnEnter(event);
 });
 
 document.getElementById("checkbox").addEventListener("change",(event) => {
@@ -25,7 +26,7 @@ document.getElementById("auth-form").addEventListener("submit", (event) => {
  * @description Handles the visual change of the checkbox on enter.
  * @param {KeyboardEvent} event
  */
-function handleChackboxChangeOnEnter(event) {
+function handleCheckboxChangeOnEnter(event) {
     event.preventDefault();
     const checkbox = document.getElementById("checkbox");
     if (event.key === "Enter") {
