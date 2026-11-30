@@ -14,7 +14,7 @@ media.addEventListener("change", () => {
 });
 
 /**
- * @description Shows the landscape mode hint if media matches and hides landscape mode if media does not match.
+ * @description Shows the landscape mode hint only on a mobile device in landscape mode when no field is being edited.
  */
 function toggleLandscapeMode() {
     const landscapeDialog = document.getElementById("landscape-mode");
@@ -22,12 +22,12 @@ function toggleLandscapeMode() {
 
     const activeElement = document.activeElement;
     const isEditing = activeElement && activeElement.matches("input, textarea, select, [contenteditable='true']");
+    const shouldShowWarning = media.matches && isMobileLandscape() && !isEditing;
 
-    if (media.matches && isMobileLandscape() && !isEditing) {
+    if (shouldShowWarning) {
         if (!landscapeDialog.open) landscapeDialog.showModal();
-        else if (landscapeDialog.open) {
-            landscapeDialog.close();
-        }
+    } else if (landscapeDialog.open) {
+        landscapeDialog.close();
     }
 }
 
