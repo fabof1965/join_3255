@@ -1,30 +1,23 @@
-const media = window.matchMedia("(pointer: coarse) and (orientation: landscape)");
+document.addEventListener("DOMContentLoaded", initLandscapeDialog);
 
-document.addEventListener("DOMContentLoaded", () => {
-    initLandscapeDialog();
-    toggleLandscapeMode();
-});
-
-media.addEventListener("change", () => {
-    toggleLandscapeMode();
+screen.orientation.addEventListener("change", (event) => {
+    const angle = event.target.angle;
+    toggleLandscapeMode(angle);
 });
 
 /**
- * @description Shows the landscape mode hint only on a mobile device in landscape mode when no field is being edited.
+ * @description Shows the landscape mode hint only on a rotation angle of 90 degrees.
  */
-function toggleLandscapeMode() {
+function toggleLandscapeMode(rotationAngle) {
     const landscapeDialog = document.getElementById("landscape-mode");
     if (!landscapeDialog) return;
 
-    const activeElement = document.activeElement;
-    const isTyping = activeElement && activeElement.matches("input, textarea, select, [contenteditable='true']");
-    const shouldShowWarning = media.matches && isMobileLandscape() && !isTyping;
-
-    if (shouldShowWarning) {
-        if (!landscapeDialog.open) landscapeDialog.showModal();
-    } else if (landscapeDialog.open) {
-        landscapeDialog.close();
+    if(rotationAngle === 90) {
+        landscapeDialog.showModal();
+        return;
     }
+
+    landscapeDialog.close();
 }
 
 /**
