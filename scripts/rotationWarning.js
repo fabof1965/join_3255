@@ -21,8 +21,9 @@ function toggleLandscapeMode() {
     if (!landscapeDialog) return;
 
     const activeElement = document.activeElement;
-    const isEditing = activeElement && activeElement.matches("input, textarea, select, [contenteditable='true']");
-    const shouldShowWarning = media.matches && isMobileLandscape() && !isEditing;
+    const isTyping = activeElement && activeElement.matches("input, textarea, select, [contenteditable='true']");
+    if(isTyping) return;
+    const shouldShowWarning = media.matches && isMobileLandscape() && !isTyping;
 
     if (shouldShowWarning) {
         if (!landscapeDialog.open) landscapeDialog.showModal();
