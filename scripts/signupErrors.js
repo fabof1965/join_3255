@@ -1,8 +1,6 @@
-import { setInputFieldFeedback, validateEmailInput, validatePasswordInput } from './inputValidation.js';
+import { setInputFieldFeedback, validateEmailInput, validatePasswordInput, validateNameInput, validateConfirmPasswordInput } from './inputValidation.js';
 
-const requiredMsg = "This field is required.";
 const emailInUse = "Email already in use.";
-const pwMismatchMsg = "Passwords do not match.";
 
 /**
  * @description Adds an input event listener for the input fields from the registration.
@@ -20,34 +18,6 @@ export function initRegistrationInputEventListeners() {
     passwordInput.addEventListener('blur', () => validatePasswordInput('signup-password', 'signup-password-err-msg'));
     confirmPasswordInput.addEventListener('input', hideInputErrorMessage);
     confirmPasswordInput.addEventListener('blur', validateConfirmPasswordInput);
-}
-
-/**
- * @description Validates the name input.
- * @returns {boolean} True if the name is filled in, otherwise false.
- */
-export function validateNameInput() {
-    const input = document.getElementById('signup-name-input');
-    const valid = Boolean(input.value.trim());
-    setInputFieldFeedback(input, 'signup-name-err-msg', valid ? '' : requiredMsg);
-    return valid;
-}
-
-/**
- * @description Validates that the confirmation password is filled in and matches.
- * @returns {boolean} True if both passwords match.
- */
-export function validateConfirmPasswordInput() {
-    const passwordInput = document.getElementById('signup-password');
-    const confirmInput = document.getElementById('confirm-password');
-    const value = confirmInput.value;
-    const valid = Boolean(value) && value === passwordInput.value; //value.length >= 6 &&
-    let message = '';
-    if (!value) message = requiredMsg;
-    // else if (value.length < 6) message = pwTooShortMsg;
-    else if (value !== passwordInput.value) message = pwMismatchMsg;
-    setInputFieldFeedback(confirmInput, 'invalid-pw-confirm-msg', message);
-    return valid;
 }
 
 /**
