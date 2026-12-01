@@ -51,7 +51,9 @@ export function setLoginErrorText(element, text) {
 }
 
 /**
- * Hides the login error messages and removes the red bottom border from the input fields.
+ * @description Hides the login error messages and removes the red bottom border from the input fields.
+ * @param {string} inputId - The id of the input field the user is typing in.
+ * @param {string} errMsgId - The id of the error message element below that field.
  */
 export function hideLoginErrors(inputId, errMsgId) {
     const input = document.getElementById(inputId);
