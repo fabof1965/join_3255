@@ -6,18 +6,21 @@ if (window.screen.orientation) {
     window.addEventListener("orientationchange", toggleLandscapeMode);
 }
 
+const media = window.matchMedia("(pointer: coarse) and (orientation: landscape) and (max-width: 900px) and (max-height: 500px)");
+media.addEventListener("change", () => {
+    toggleLandscapeMode();
+});
+
 /**
  * @description Shows the landscape mode hint only on mobile screens in landscape orientation.
  */
 function toggleLandscapeMode() {
     const landscapeDialog = document.getElementById("landscape-mode");
     if (!landscapeDialog) return;
-
     if (isMobileLandscape()) {
         if (!landscapeDialog.open) landscapeDialog.showModal();
         return;
     }
-
     landscapeDialog.close();
 }
 
@@ -28,13 +31,19 @@ function toggleLandscapeMode() {
  */
 function isMobileLandscape() {
     if (!isSmartphone()) return false;
+    if (Math.min(window.screen.width, window.screen.height) > 600) return false;
     const orientationType = window.screen.orientation && window.screen.orientation.type;
     if (orientationType) return orientationType.startsWith("landscape");
+    return window.matchMedia("(orientation: landscape)").matches;
 }
 
+/**
+ * @description Checks whether the page is running on a smartphone.
+ * @returns {boolean} `true` if the device is a smartphone, otherwise `false`.
+ */
 function isSmartphone() {
-    if(navigator.userAgentData) return navigator.userAgentData.mobile;
-    return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+    const isMobileHint = navigator.userAgentData && navigator.userAgentData.mobile;
+    return Boolean(isMobileHint) || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
 }
 
 /**
@@ -47,7 +56,7 @@ function initLandscapeDialog() {
 }
 
 /**
- *  @description Returns the rotation warning HTML template string.
+ * @description Returns the rotation warning HTML template string.
  * @returns HTML Template string consisting of the dialog that contains the rotation warning hint.
  */
 function getRotationWarningTemplate() {
