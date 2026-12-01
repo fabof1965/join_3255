@@ -3,8 +3,7 @@
   flex-direction: var(--column-direction);
   gap: var(--gap-medium);
   padding: var(--padding-top-bottom) var(--zero) var(--zero) var(--zero);
-  box-shadow: 1px var(--zero) var(--zero)
-    rgba(var(--zero), var(--zero), var(--zero), 0.1);
+  box-shadow: var(--sidebar-box-shadow);
   position: relative;
   width: var(--full);
   height: calc(100dvh - var(--header-height));
@@ -334,7 +333,7 @@
     overlay 300ms allow-discrete,
     display 300ms allow-discrete;
   background-color: var(--white-color);
-  box-shadow: 4px 4px 8px rgba(var(--zero), var(--zero), var(--zero), 0.75);
+  box-shadow: var(--login-box-shadow);
   transform: translateX(100%);
 
   .edit,
