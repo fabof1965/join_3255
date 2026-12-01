@@ -82,7 +82,7 @@
   background-color: var(--white-color);
   border-radius: var(--zero) var(--zero) 10px 10px;
   border: var(--none-attribute);
-  box-shadow: var(--button-box-shadow);
+  box-shadow: var(--login-box-shadow);
   opacity: var(--zero);
   transform: translateY(16px);
   transition: display 300ms allow-discrete,

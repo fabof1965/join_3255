@@ -220,7 +220,7 @@
   flex-direction: var(--column-direction);
   gap: var(--gap-small);
   border-radius: var(--task-card-border-radius);
-  box-shadow: var(--task-card-box-shadow);
+  box-shadow: var(--login-box-shadow);
   background-color: var(--white-color);
   cursor: grab;
   flex: var(--zero) var(--zero) var(--task-card-dimensions);
@@ -256,7 +256,7 @@
   align-items: var(--center);
   justify-content: var(--center);
   background-color: var(--secondary-color);
-  box-shadow: var(--task-card-box-shadow);;
+  box-shadow: var(--login-box-shadow);
 }
 
 .task-card-drag-icon {
@@ -363,7 +363,7 @@
   background-color: var(--white-color);
   border: var(--none-attribute);
   border-radius: 8px;
-  box-shadow: var(--task-card-box-shadow);
+  box-shadow: var(--login-box-shadow);
   padding: 4px ;
   opacity: var(--zero);
   transition: display 300ms allow-discrete,

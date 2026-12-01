@@ -21,7 +21,7 @@ dialog {
   border-radius: var(--dialog-right-edge-border-radius);
   right: var(--zero);
   left: auto;
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--login-box-shadow);
 }
 
 .add-contact-dialog[open] {
@@ -38,7 +38,7 @@ dialog {
   right: auto;
   left: var(--zero);
   transform: translateX(-100%);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--login-box-shadow);
 }
 
 .edit-contact-dialog[open] {
@@ -250,7 +250,7 @@ dialog[open]::backdrop {
     width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
     height: auto;
     margin: var(--zero);
-    border-radius: var(--dialog-border-radius);    
+    border-radius: var(--dialog-border-radius);
   }
 
   .add-contact-dialog {
@@ -388,7 +388,7 @@ input {
 .cancel-btn:hover,
 .cancel-btn:focus-visible {
   color: var(--primary-color);
-  border: 2px solid var(--primary-color);
+  border-color: var(--primary-color);
 
   .cancel-svg {
     fill: var(--primary-color);

@@ -33,8 +33,7 @@
   --addTaskBoxShadow: 0 0 4px rgba(0, 0, 0, 0.32);
   --task-card-box-shadow: 0 0 5px rgba(0, 0, 0, 0.14);
   --sidebar-box-shadow: 1px 0 0 rgba(0, 0, 0, 0.1);
-  --button-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
-  --headline-underline-border: 2px solid var(--primary-color);
+  --button-box-shadow: 0 10px 12px rgba(0, 0, 0, 0.25);
   --form-border-radius: 30px;
   --element-design-border-radius: 8px;
 
@@ -155,13 +154,13 @@
 
   /*login*/
   --login-header-font-size: var(--medium-font-size);
-  --login-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  --login-box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.14);
   --login-input-border-bottom: 1px solid var(--search-bar-outline-color);
   --auth-form-margin-top: clamp(32px, calc(12.571px + 6.071dvw), 100px);
   --login-form-button-font-size: var(--small-font-size);
   --login-padding: var(--padding-small);
   --auth-input-gap: var(--summary-container-gap);
-  --error-message-border-bottom: 2px solid var(--red-color);
+  --error-message-border-bottom: 1.5px solid var(--red-color); /*hier löschen falls es nicht gut ist*/
 
   /*add task*/
   --add-task-title-input-font-size: var(--large-font-size);

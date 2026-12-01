@@ -117,10 +117,8 @@ function setErrEventListeners() {
     const inputFields = [
         document.getElementById('name'),
         document.getElementById('email'),
-        document.getElementById('phone'),
         document.getElementById('existing-contact-name'),
-        document.getElementById('existing-contact-email'),
-        document.getElementById('existing-contact-phone')
+        document.getElementById('existing-contact-email')
     ];
     inputFields.forEach(field => {
         field.addEventListener('input', hideContactErrMsg);
