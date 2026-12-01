@@ -102,10 +102,10 @@
   align-items: var(--center);
   width: var(--small-user-badge-width);
   height: var(--small-user-badge-width);
-  padding: var(--padding-small);
   border-radius: var(--border-radius-circular);
   border: var(--user-badge-border);
   color: var(--white-color);
+  font-size: calc(var(--small-font-size) + 4px);
 }
 
 .name-and-mail {
