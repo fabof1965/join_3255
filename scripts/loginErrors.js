@@ -1,11 +1,9 @@
-// import { isUserInputValid } from './login.js'
-
 const wrongEmail = "Check your email and password. Please try again.";
 const enterLoginEmailMsg = "Please enter your email.";
 const enterLoginPwMsg = "Please enter your password.";
 
 /**
- * Validates the login inputs on form submit and shows the matching
+ * @description Validates the login inputs on form submit and shows the matching
  * error messages below the fields.
  * @param {SubmitEvent} event - The submit event of the login form.
  */
@@ -27,7 +25,7 @@ export function showErrorMessageForLogin(event) {
 }
 
 /**
- * Highlights the border of the invalid login inputs.
+ * @description Highlights the border of the invalid login inputs.
  * An empty field is marked individually; if both are filled, both are marked.
  */
 function setBorderColor() {
@@ -41,7 +39,7 @@ function setBorderColor() {
 }
 
 /**
- * Sets the error message text and shows or hides the message element.
+ * @description Sets the error message text and shows or hides the message element.
  * @param {HTMLElement} element - The element that displays the error message below an input field.
  * @param {string} text - The error message to display. An empty string hides the element.
  */
