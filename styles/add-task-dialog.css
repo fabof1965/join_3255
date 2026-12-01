@@ -22,6 +22,7 @@
   border: var(--none-attribute);
   box-shadow: var(--login-box-shadow);
   transform: translateX(var(--zero));
+  justify-content: var(--center);
 
   @starting-style {
     transform: translateX(100%);
@@ -56,6 +57,7 @@
 .add-task-dialog-content {
   display: flex;
   flex-direction: column;
+  width: var(--full);
 }
 
 .add-task-header {
