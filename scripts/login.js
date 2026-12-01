@@ -2,7 +2,7 @@ import { signInWithEmailAndPassword, signInAnonymously } from 'https://www.gstat
 import { ref, get } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
 import { auth, db } from "./firebaseInit.js";
 import { addSignupContent } from "./signup.js";
-import {showErrorMessageForLogin, hideLoginErrors} from './loginErrors.js'
+import { showErrorMessageForLogin, hideLoginErrors } from './loginErrors.js'
 import { validateEmailInput, validatePasswordInput } from './inputValidation.js'
 
 document.addEventListener("DOMContentLoaded", () => initLoginEventListeners());
@@ -69,6 +69,10 @@ function submitHandler(event) {
     }
 }
 
+/**
+ * @description Validates the email and password inputs of the login form and shows error messages for invalid fields.
+ * @returns {boolean} True if both email and password are valid, otherwise false.
+ */
 export function isUserInputValid() {
     const emailInputOk = validateEmailInput('email', 'email-err-msg');
     const passwordOk = validatePasswordInput('login-password', 'login-password-err-msg');
@@ -80,7 +84,7 @@ export function isUserInputValid() {
 }
 
 /**
- *  @description Adds a submit event listener to the login form.
+ * @description Adds a submit event listener to the login form.
  * @param {HTMLFormElement} loginForm - The login form element.
  */
 function handleLoginOnSubmit(loginForm) {
