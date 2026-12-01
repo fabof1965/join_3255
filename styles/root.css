@@ -161,7 +161,7 @@
   --login-form-button-font-size: var(--small-font-size);
   --login-padding: var(--padding-small);
   --auth-input-gap: var(--summary-container-gap);
-  --error-message-border-bottom: 2px solid var(--red-color);
+  --error-message-border-bottom: 1.5px solid var(--red-color); /*hier löschen falls es nicht gut ist*/
 
   /*add task*/
   --add-task-title-input-font-size: var(--large-font-size);
