@@ -41,7 +41,7 @@ export function initLoginInputEventListeners() {
     const loginPasswordInput = document.getElementById('login-password');
     emailInput.addEventListener('blur', () => validateEmailInput('email', 'email-err-msg'));
     loginPasswordInput.addEventListener('blur', () => validatePasswordInput('login-password', 'login-password-err-msg'));
-    emailInput.addEventListener('blur', () => validateEmailInput('email', 'email-err-msg'));
+    emailInput.addEventListener('input', () => hideLoginErrors('email', 'email-err-msg'));
     loginPasswordInput.addEventListener('input', () => hideLoginErrors('login-password', 'login-password-err-msg'));
 }
 
