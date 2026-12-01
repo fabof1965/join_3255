@@ -3,6 +3,16 @@ h2, h3 {
   font-size: var(--legal-notice-subheading-font-size);
 }
 
+@media (min-width: 951px) {
+  body {
+    overflow: hidden;
+  }
+
+  .legal-notice-content {
+    height: calc(100dvh - var(--header-height));
+  }
+}
+
 .legal-notice-content {
   display: var(--flex);
   flex-direction: var(--column-direction);
