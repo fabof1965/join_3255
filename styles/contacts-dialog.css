@@ -388,7 +388,7 @@ input {
 .cancel-btn:hover,
 .cancel-btn:focus-visible {
   color: var(--primary-color);
-  border: 2px solid var(--primary-color);
+  border-color: var(--primary-color);
 
   .cancel-svg {
     fill: var(--primary-color);
