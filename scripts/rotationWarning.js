@@ -22,25 +22,23 @@ function toggleLandscapeMode() {
 }
 
 /**
- * Checks the physical screen orientation so the on-screen keyboard cannot
- * make a portrait viewport appear to be in landscape mode.
+ * @description Checks whether a mobile device is in landscape mode, based on the physical
+ * screen size so the on-screen keyboard cannot cause a false result.
+ * @returns {boolean} `true` for a mobile screen in landscape mode.
  */
 function isMobileLandscape() {
     const screenWidth = window.screen.width;
     const screenHeight = window.screen.height;
     const isMobileScreen = Math.max(screenWidth, screenHeight) <= 980
         && Math.min(screenWidth, screenHeight) <= 500;
-
     if (!isMobileScreen) return false;
-
     const orientationType = window.screen.orientation && window.screen.orientation.type;
     if (orientationType) return orientationType.startsWith("landscape");
-
     return screenWidth > screenHeight;
 }
 
 /**
- * Renders the rotation warning at the start of the body and shows it
+ * @description Renders the rotation warning at the start of the body and shows it
  * immediately if the page is loaded in landscape mode.
  */
 function initLandscapeDialog() {
