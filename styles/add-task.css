@@ -30,7 +30,7 @@
 @media (max-width: 1000px) {
   .form-content {
     max-width: unset;
-    overflow-y: unset;
+    overflow-y: auto;
   }
 }
 
@@ -61,6 +61,13 @@ textarea {
   width: var(--full);
   padding: var(--board-search-padding);
   border-bottom: var(--login-input-border-bottom);
+}
+
+input:not([type="checkbox"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.priority-btn:focus-visible {
+  outline: 1.5px solid var(--primary-color);
 }
 
 .add-task-title-field input {
@@ -195,7 +202,13 @@ textarea {
   border: var(--none-attribute);
   background-color: var(--white-color);
   box-shadow: var(--login-box-shadow);
-  flex: 1;
+  flex: 1;  
+}
+
+
+
+.add-task-field button:focus-within{
+  outline: 1.5px solid var(--primary-color);
 }
 
 .add-task-priority>span {
