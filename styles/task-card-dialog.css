@@ -104,7 +104,7 @@
 }
 
 #task-card-dialog-title {
-  font-size: var(--large-font-size);
+  font-size: var(--task-overlay-title-font-size);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -123,6 +123,10 @@
 .task-card-dialog-row strong,
 .task-card-dialog-section h3 {
   color: var(--menu-color);
+}
+
+.task-card-dialog-row strong {
+  flex: 0 0 90px;
 }
 
 .task-overlay-priority {

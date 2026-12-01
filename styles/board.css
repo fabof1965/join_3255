@@ -341,7 +341,7 @@
 
 .assigned-users {
   display: var(--flex);
-  height: 40px;
+ min-height: 40px;
 }
 
 .profile-badge:not(:first-child){

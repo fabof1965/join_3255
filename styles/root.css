@@ -135,6 +135,7 @@
   --add-task-button-padding: var(--board-search-padding);
   --task-card-dimensions: clamp(250px, calc(235.714px + 4.464vw), 300px);
   --task-card-border-radius: calc(var(--element-design-border-radius) * 2.5);
+  --task-overlay-title-font-size: clamp(35px, calc(27.857px + 2.232vw), 60px);
 
   /*dialog*/
   --dialog-border-radius: 32px;
