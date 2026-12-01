@@ -79,7 +79,7 @@
   flex-direction: var(--column-direction);
   align-items: var(--center);
   gap: var(--gap-small);
-  overflow-y: scroll;
+ overflow: hidden;
 }
 
 .form-buttons {
