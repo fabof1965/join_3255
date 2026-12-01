@@ -1,52 +1,62 @@
 document.addEventListener("DOMContentLoaded", initLandscapeDialog);
 
-screen.orientation.addEventListener("change", (event) => {
-    const angle = event.target.angle;
-    toggleLandscapeMode(angle);
+if (window.screen.orientation) {
+    window.screen.orientation.addEventListener("change", toggleLandscapeMode);
+} else {
+    window.addEventListener("orientationchange", toggleLandscapeMode);
+}
+
+const media = window.matchMedia("(pointer: coarse) and (orientation: landscape) and (max-width: 900px) and (max-height: 500px)");
+media.addEventListener("change", () => {
+    toggleLandscapeMode();
 });
 
 /**
- * @description Shows the landscape mode hint only on a rotation angle of 90 degrees.
+ * @description Shows the landscape mode hint only on mobile screens in landscape orientation.
  */
-function toggleLandscapeMode(rotationAngle) {
+function toggleLandscapeMode() {
     const landscapeDialog = document.getElementById("landscape-mode");
     if (!landscapeDialog) return;
-
-    if(rotationAngle === 90) {
-        landscapeDialog.showModal();
+    if (isMobileLandscape()) {
+        if (!landscapeDialog.open) landscapeDialog.showModal();
         return;
     }
-
     landscapeDialog.close();
 }
 
 /**
- * Checks the physical screen orientation so the on-screen keyboard cannot
- * make a portrait viewport appear to be in landscape mode.
+ * @description Checks whether a mobile device is in landscape mode, based on the physical
+ * screen size so the on-screen keyboard cannot cause a false result.
+ * @returns {boolean} `true` for a mobile screen in landscape mode.
  */
 function isMobileLandscape() {
-    const screenWidth = window.screen.width;
-    const screenHeight = window.screen.height;
-    const isMobileScreen = Math.max(screenWidth, screenHeight) <= 980
-        && Math.min(screenWidth, screenHeight) <= 500;
-
-    if (!isMobileScreen) return false;
-
+    if (!isSmartphone()) return false;
+    if (Math.min(window.screen.width, window.screen.height) > 600) return false;
     const orientationType = window.screen.orientation && window.screen.orientation.type;
     if (orientationType) return orientationType.startsWith("landscape");
-
-    return screenWidth > screenHeight;
+    return window.matchMedia("(orientation: landscape)").matches;
 }
 
 /**
- * Renders the rotation warning at the start of the body.
+ * @description Checks whether the page is running on a smartphone.
+ * @returns {boolean} `true` if the device is a smartphone, otherwise `false`.
+ */
+function isSmartphone() {
+    const isMobileHint = navigator.userAgentData && navigator.userAgentData.mobile;
+    return Boolean(isMobileHint) || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+/**
+ * @description Renders the rotation warning at the start of the body and shows it
+ * immediately if the page is loaded in landscape mode.
  */
 function initLandscapeDialog() {
     document.body.insertAdjacentHTML("afterbegin", getRotationWarningTemplate());
+    toggleLandscapeMode();
 }
 
 /**
- *  @description Returns the rotation warning HTML template string.
+ * @description Returns the rotation warning HTML template string.
  * @returns HTML Template string consisting of the dialog that contains the rotation warning hint.
  */
 function getRotationWarningTemplate() {

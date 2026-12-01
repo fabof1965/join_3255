@@ -13,6 +13,15 @@ body:has(dialog:modal) {
   overflow: hidden;
 }
 
+input:focus {
+  outline: 1.5px solid var(--primary-color);
+  border-radius: 4px;
+}
+
+.input-content-container:focus-within {
+  border-bottom: 1.5px solid var(--primary-color);
+}
+
 .main-layout {
   display: var(--flex);
   margin: var(--content-limit-margin);

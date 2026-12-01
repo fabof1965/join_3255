@@ -39,7 +39,7 @@
 
   100% {
     top: 12px;
-    left: var(--logo-position-left);
+    left: calc(var(--logo-position-left) + 14px);
     transform: scale(0.75);
   }
 }

@@ -111,7 +111,6 @@
 .form-header {
   display: var(--flex);
   width: var(--full);
-  padding: var(--login-padding);
   justify-content: center;
 }
 
@@ -147,13 +146,18 @@
 .auth-heading {
   text-align: var(--center);
   font-size: 48px;
-  font-weight: 700;
+  line-height: 1.75;
   margin-bottom: 16px;
 }
 
-.headline-underline {
-  width: var(--full);
-  border: var(--headline-underline-border);
+.auth-heading::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--active-menu-color);
+  margin-top: 8px;
+  border-radius: 16px;
 }
 
 .auth-input-container {
@@ -229,7 +233,8 @@
     /* align-items: var(--center); */
   }
 
-  .headline-underline {
+  .auth-heading::after {
+    justify-self: center;
     width: calc(var(--full) * 0.6);
   }
 }

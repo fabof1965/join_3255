@@ -59,13 +59,17 @@ export function validateRequiredInput(inputId, errorFieldId, borderId = null) {
 
 /**
  * @description Validates that the phone input is filled in.
+ * @param {string} phoneInputId - Input for the phonenumber.
+ * @param {string} errorFieldId - ID of the error message.
  * @returns {boolean} True if the phone number is filled in, otherwise false.
  */
 export function validatePhoneInput(phoneInputId, errorFieldId) {
     const input = document.getElementById(phoneInputId);
     const value = input.value.trim();
     const valid = /^\+?(?=(?:\D*\d){7,15}\D*$)[\d\s()./-]+$/.test(value);
-    const message = !value ? requiredMsg : valid ? '' : invalidPhoneMsg;
+    let message = '';
+    if (!value) message = requiredMsg;
+    else if (!valid) message = invalidPhoneMsg;
     setInputFieldFeedback(input, errorFieldId, message);
     return valid;
 }
@@ -82,7 +86,7 @@ export function validatePasswordInput(inputId, passwordFieldId) {
     if (inputId === 'signup-password') {
         const confirmInput = document.getElementById('confirm-password');
         if (confirmInput.value) validateConfirmPasswordInput();
-    } else if (inputId === 'login-password'){
+    } else if (inputId === 'login-password') {
         valid = Boolean(value)
         if (value === "") message = requiredMsg;
         if (valid) message = '';

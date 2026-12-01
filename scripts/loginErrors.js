@@ -1,11 +1,9 @@
-// import { isUserInputValid } from './login.js'
-
 const wrongEmail = "Check your email and password. Please try again.";
 const enterLoginEmailMsg = "Please enter your email.";
 const enterLoginPwMsg = "Please enter your password.";
 
 /**
- * Validates the login inputs on form submit and shows the matching
+ * @description Validates the login inputs on form submit and shows the matching
  * error messages below the fields.
  * @param {SubmitEvent} event - The submit event of the login form.
  */
@@ -27,7 +25,7 @@ export function showErrorMessageForLogin(event) {
 }
 
 /**
- * Highlights the border of the invalid login inputs.
+ * @description Highlights the border of the invalid login inputs.
  * An empty field is marked individually; if both are filled, both are marked.
  */
 function setBorderColor() {
@@ -41,7 +39,7 @@ function setBorderColor() {
 }
 
 /**
- * Sets the error message text and shows or hides the message element.
+ * @description Sets the error message text and shows or hides the message element.
  * @param {HTMLElement} element - The element that displays the error message below an input field.
  * @param {string} text - The error message to display. An empty string hides the element.
  */
@@ -51,14 +49,12 @@ export function setLoginErrorText(element, text) {
 }
 
 /**
- * Hides the login error messages and removes the red bottom border from the input fields.
+ * @description Hides the login error messages and removes the red bottom border from the input fields.
+ * @param {string} inputId - The id of the input field the user is typing in.
+ * @param {string} errMsgId - The id of the error message element below that field.
  */
-export function hideLoginErrors() {
-    const borderBottom = document.querySelectorAll('.input-content-container');
-    const errorMsg = document.getElementById('login-password-err-msg');
-    errorMsg.classList.add('visibility-hidden');
-    document.getElementById('email-err-msg').classList.add('visibility-hidden');
-    borderBottom.forEach(borderColor => {
-        borderColor.classList.remove('error-message-border-bottom');
-    });
+export function hideLoginErrors(inputId, errMsgId) {
+    const input = document.getElementById(inputId);
+    input.closest('.input-content-container').classList.remove('error-message-border-bottom');
+    document.getElementById(errMsgId).classList.add('visibility-hidden');
 }
