@@ -53,12 +53,8 @@ export function setLoginErrorText(element, text) {
 /**
  * Hides the login error messages and removes the red bottom border from the input fields.
  */
-export function hideLoginErrors() {
-    const borderBottom = document.querySelectorAll('.input-content-container');
-    const errorMsg = document.getElementById('login-password-err-msg');
-    errorMsg.classList.add('visibility-hidden');
-    document.getElementById('email-err-msg').classList.add('visibility-hidden');
-    borderBottom.forEach(borderColor => {
-        borderColor.classList.remove('error-message-border-bottom');
-    });
+export function hideLoginErrors(inputId, errMsgId) {
+    const input = document.getElementById(inputId);
+    input.closest('.input-content-container').classList.remove('error-message-border-bottom');
+    document.getElementById(errMsgId).classList.add('visibility-hidden');
 }
