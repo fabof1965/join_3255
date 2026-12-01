@@ -1,19 +1,20 @@
 document.addEventListener("DOMContentLoaded", initLandscapeDialog);
 
-screen.orientation.addEventListener("change", (event) => {
-    const angle = event.target.angle;
-    toggleLandscapeMode(angle);
-});
+if (window.screen.orientation) {
+    window.screen.orientation.addEventListener("change", toggleLandscapeMode);
+} else {
+    window.addEventListener("orientationchange", toggleLandscapeMode);
+}
 
 /**
- * @description Shows the landscape mode hint only on a rotation angle of 90 degrees.
+ * @description Shows the landscape mode hint only on mobile screens in landscape orientation.
  */
-function toggleLandscapeMode(rotationAngle) {
+function toggleLandscapeMode() {
     const landscapeDialog = document.getElementById("landscape-mode");
     if (!landscapeDialog) return;
 
-    if(rotationAngle === 90) {
-        landscapeDialog.showModal();
+    if (isMobileLandscape()) {
+        if (!landscapeDialog.open) landscapeDialog.showModal();
         return;
     }
 
@@ -39,10 +40,12 @@ function isMobileLandscape() {
 }
 
 /**
- * Renders the rotation warning at the start of the body.
+ * Renders the rotation warning at the start of the body and shows it
+ * immediately if the page is loaded in landscape mode.
  */
 function initLandscapeDialog() {
     document.body.insertAdjacentHTML("afterbegin", getRotationWarningTemplate());
+    toggleLandscapeMode();
 }
 
 /**
