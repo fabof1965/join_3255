@@ -39,7 +39,6 @@ h2 {
   border-radius: var(--border-radius-circular);
   display: var(--flex);
   align-items: var(--center);
-  justify-content: var(--center);
   width: var(--back-btn-image-dimensions);
   height: var(--back-btn-image-dimensions);
 }
