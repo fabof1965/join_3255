@@ -151,9 +151,13 @@
   margin-bottom: 16px;
 }
 
-.headline-underline {
-  width: var(--full);
-  border: var(--headline-underline-border);
+.auth-heading::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--active-menu-color);
+  margin-top: 8px;
   border-radius: 16px;
 }
 
@@ -230,7 +234,8 @@
     /* align-items: var(--center); */
   }
 
-  .headline-underline {
+  .auth-heading::after {
+    justify-self: center;
     width: calc(var(--full) * 0.6);
   }
 }
