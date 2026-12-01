@@ -39,19 +39,10 @@ export function initPasswordToggleEventListeners() {
 export function initLoginInputEventListeners() {
     const emailInput = document.getElementById('email');
     const loginPasswordInput = document.getElementById('login-password');
-
     emailInput.addEventListener('blur', () => validateEmailInput('email', 'email-err-msg'));
     loginPasswordInput.addEventListener('blur', () => validatePasswordInput('login-password', 'login-password-err-msg'));
     emailInput.addEventListener('blur', () => validateEmailInput('email', 'email-err-msg'));
     loginPasswordInput.addEventListener('input', () => hideLoginErrors('login-password', 'login-password-err-msg'));
-    // const inputFields = [
-    //     document.getElementById('email'),
-    //     document.getElementById('login-password'),
-    // ];
-
-    // inputFields.forEach((field) => {
-    //     field.addEventListener('input', hideLoginErrors)
-    // });
 }
 
 /**
