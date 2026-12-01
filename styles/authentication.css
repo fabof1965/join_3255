@@ -111,7 +111,6 @@
 .form-header {
   display: var(--flex);
   width: var(--full);
-  padding: var(--login-padding);
   justify-content: center;
 }
 
@@ -147,7 +146,7 @@
 .auth-heading {
   text-align: var(--center);
   font-size: 48px;
-  font-weight: 700;
+  line-height: 1.75;
   margin-bottom: 16px;
 }
 
