@@ -111,7 +111,7 @@ export async function userLogin(event) {
     if (snapshot.exists()) {
         userData = snapshot.val();
     }
-    storeLoggedInUser({ name: userData.name, email: userCredential.user.email }); hideLoginErrors();
+    storeLoggedInUser({ name: userData.name, email: userCredential.user.email });
     document.getElementById('auth-form').reset();
     window.location.href = './pages/summary.html';
 }
@@ -144,7 +144,6 @@ async function logInGuestUser() {
     }
     localStorage.setItem('name', 'Guest');
     localStorage.removeItem('email');
-    hideLoginErrors();
     loginForm.reset();
     window.location.href = './pages/summary.html';
 }
