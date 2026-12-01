@@ -313,6 +313,7 @@ function getTaskFormContentTemplate() {
             </summary>
             <ul id="assigned-contacts" class="assigned-dropdown-list" role="group" aria-label="Assign contacts"></ul>
           </details>
+          <div class="selected-contact-badges" role="list" aria-label="Selected contacts"></div>
         </div>
 
         <label class="add-task-field">

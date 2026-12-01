@@ -202,7 +202,7 @@ textarea:focus-visible,
   border: var(--none-attribute);
   background-color: var(--white-color);
   box-shadow: var(--login-box-shadow);
-  flex: 1;  
+  flex: 1;
 }
 
 
@@ -448,6 +448,24 @@ textarea:focus-visible,
   border-radius: var(--border-radius-circular);
   color: var(--white-color);
   flex-shrink: var(--zero);
+}
+
+.selected-contact-badges {
+  display: none;
+  align-items: var(--center);
+  gap: 16px;
+  width: var(--full);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+
+.selected-contact-badges.has-selected-contacts {
+  display: var(--flex);
+}
+
+.selected-contact-badge {
+  flex: 0 0 var(--small-user-badge-width);
 }
 
 input[type="checkbox"] {

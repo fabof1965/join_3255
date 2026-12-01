@@ -99,14 +99,16 @@ function renderFirebaseContacts(container, firebaseContacts) {
 function initContactCheckboxListeners(firebaseContacts) {
   firebaseContacts.forEach((contact) => {
     const checkboxForContact = document.getElementById('chk-box-' + contact.name);
-    checkboxForContact.addEventListener("click", () => {
+    checkboxForContact.addEventListener("change", () => {
       checkboxForContact.setAttribute("aria-checked", checkboxForContact.checked);
+      renderSelectedContactBadges(checkboxForContact.closest("form"));
     });
     checkboxForContact.addEventListener("keydown", (event) => {
       if (event.key !== "Enter") return;
       event.preventDefault();
       checkboxForContact.checked = !checkboxForContact.checked;
       checkboxForContact.setAttribute("aria-checked", checkboxForContact.checked);
+      renderSelectedContactBadges(checkboxForContact.closest("form"));
     });
   });
 }
@@ -277,21 +279,38 @@ function closeAssignedDropdownOnOutsideClick(event) {
 }
 
 /**
- * @description Reads the selected contacts from the “Assigned to” select element and return  their displayed names.
+ * @description Reads the selected contacts from the “Assigned to” dropdown and returns their displayed names.
+ * @param {ParentNode} container - The form containing the assigned-contact checkboxes.
  * @returns {string[]} Names of the selected contacts. Empty array if no contact has been selected.
  */
-function getAssignedContactsFromForm() {
-  const assignedContactList = document.querySelector(".assigned-dropdown-list");
-  const assignedContactChildren = assignedContactList.children;
-  const assignedContacts = [];
-  for (let i = 0; i < assignedContactChildren.length; i++) {
-    const contactCheckBox = assignedContactChildren[i].children[0].children[1];
-    if (contactCheckBox.checked) {
-      const contactName = contactCheckBox.dataset.contactName;
-      assignedContacts.push(contactName);
-    }
-  }
-  return assignedContacts;
+function getAssignedContactsFromForm(container = document) {
+  return Array.from(container.querySelectorAll(".select-contact-checkbox:checked"))
+    .map((checkbox) => checkbox.dataset.contactName);
+}
+
+/**
+ * @description Renders the selected contact badges below the assigned-contact dropdown.
+ * @param {ParentNode} container - The form containing the selected-contact badge container.
+ * @returns {void}
+ */
+function renderSelectedContactBadges(container = document) {
+  const badgeContainer = container.querySelector(".selected-contact-badges");
+  if (!badgeContainer) return;
+
+  const selectedContacts = getAssignedContactsFromForm(container);
+  const badges = selectedContacts.map((name) => {
+    const badge = document.createElement("span");
+    badge.className = "profile-badge selected-contact-badge";
+    badge.textContent = getInitials(name).toUpperCase();
+    badge.title = name;
+    badge.setAttribute("aria-label", name);
+    badge.setAttribute("role", "listitem");
+    return badge;
+  });
+
+  badgeContainer.replaceChildren(...badges);
+  badgeContainer.classList.toggle("has-selected-contacts", badges.length > 0);
+  setBadgeBackgroundColor();
 }
 
 /**

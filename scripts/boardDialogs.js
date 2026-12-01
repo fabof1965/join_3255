@@ -176,6 +176,7 @@ async function openAddTaskDialogInEditMode(task) {
   taskForm.classList.add(dialogModes.editTaskMode);
   await initContactsOnForm(taskForm);
   fillFormElementsWithTaskData(task);
+  renderSelectedContactBadges(taskForm);
   renderNewSubtasks();
   initAddTaskDialogListeners(addTaskDialog);
   closeDialogOnOutsideClick(addTaskDialog);
