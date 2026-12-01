@@ -1,3 +1,7 @@
+body {
+  overflow: hidden;
+}
+
 h2 {
   color: var(--primary-color);
   font-size: var(--legal-notice-subheading-font-size);
@@ -9,7 +13,7 @@ h2 {
   gap: var(--gap-medium);
   padding: var(--padding);
   overflow-y: auto;
-  height: var(--full);
+  height: 100dvh;
 }
 
 .back-btn-container {
