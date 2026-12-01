@@ -13,14 +13,14 @@
   bottom: var(--zero);
   left: auto;
   border-radius: var(--dialog-right-edge-border-radius);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--login-box-shadow);
 }
 
 .add-task-dialog[open] {
   display: var(--flex);
   border-radius: var(--dialog-right-edge-border-radius);
   border: var(--none-attribute);
-  box-shadow: var(--addTaskBoxShadow);
+  box-shadow: var(--login-box-shadow);
   transform: translateX(var(--zero));
 
   @starting-style {

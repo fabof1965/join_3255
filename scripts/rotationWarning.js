@@ -27,14 +27,14 @@ function toggleLandscapeMode() {
  * @returns {boolean} `true` for a mobile screen in landscape mode.
  */
 function isMobileLandscape() {
-    const screenWidth = window.screen.width;
-    const screenHeight = window.screen.height;
-    const isMobileScreen = Math.max(screenWidth, screenHeight) <= 980
-        && Math.min(screenWidth, screenHeight) <= 500;
-    if (!isMobileScreen) return false;
+    if (!isSmartphone()) return false;
     const orientationType = window.screen.orientation && window.screen.orientation.type;
     if (orientationType) return orientationType.startsWith("landscape");
-    return screenWidth > screenHeight;
+}
+
+function isSmartphone() {
+    if(navigator.userAgentData) return navigator.userAgentData.mobile;
+    return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
 }
 
 /**

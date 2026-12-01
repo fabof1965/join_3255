@@ -194,7 +194,7 @@ textarea {
   border-radius: var(--element-design-border-radius);
   border: var(--none-attribute);
   background-color: var(--white-color);
-  box-shadow: var(--addTaskBoxShadow);
+  box-shadow: var(--login-box-shadow);
   flex: 1;
 }
 
@@ -369,7 +369,7 @@ textarea {
   background-color: var(--white-color);
   border: 1px solid var(--primary-color);
   border-radius: var(--zero) var(--zero) 10px 10px;
-  box-shadow: var(--addTaskBoxShadow);
+  box-shadow: var(--login-box-shadow);
 }
 
 .assigned-dropdown>summary:focus-visible {
@@ -395,7 +395,7 @@ textarea {
   max-height: 200px;
   overflow-y: auto;
   border-radius: var(--zero) var(--zero) 10px 10px;
-  box-shadow: var(--addTaskBoxShadow);
+  box-shadow: var(--login-box-shadow);
 }
 
 .contact-option {

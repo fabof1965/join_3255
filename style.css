@@ -79,7 +79,7 @@ button {
 
 .btn:hover,
 .btn:focus-visible {
-  box-shadow: var(--button-box-shadow);
+  box-shadow: var(--login-box-shadow);
 }
 
 .visually-hidden {

@@ -155,7 +155,7 @@
 
   /*login*/
   --login-header-font-size: var(--medium-font-size);
-  --login-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  --login-box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.14);
   --login-input-border-bottom: 1px solid var(--search-bar-outline-color);
   --auth-form-margin-top: clamp(32px, calc(12.571px + 6.071dvw), 100px);
   --login-form-button-font-size: var(--small-font-size);
