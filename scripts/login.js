@@ -126,7 +126,7 @@ export async function userLogin(event) {
  * @param {string} user.email  - Email of the user.
  */
 function storeLoggedInUser(user) {
-    const userName = user.name || user.username || user.fullName || user.email.split('@')[0];
+    const userName = user.name;
     localStorage.setItem('name', userName);
     localStorage.setItem('email', user.email);
 }
