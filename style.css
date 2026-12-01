@@ -18,6 +18,10 @@ input:focus {
   border-radius: 4px;
 }
 
+select {
+outline: 1.5px solid var(--primary-color);
+}
+
 .input-content-container:focus-within {
   border-bottom: 1.5px solid var(--primary-color);
 }
