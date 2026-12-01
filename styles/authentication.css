@@ -154,6 +154,7 @@
 .headline-underline {
   width: var(--full);
   border: var(--headline-underline-border);
+  border-radius: 16px;
 }
 
 .auth-input-container {
