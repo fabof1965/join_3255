@@ -45,11 +45,10 @@
   .auth-header {
     justify-content: var(--center);
     padding: 0;
-    margin-bottom: 64px;
+    margin-bottom: 32px;
     z-index: 9999;
   }
 }
-
 .auth-btn {
   background-color: var(--primary-color);
   color: white;
@@ -100,8 +99,8 @@
 
 @media (max-width: 950px) and (max-height: 900px) {
   .auth-form {
-    margin-top: 150px;
-    margin-bottom: 32px;
+    margin-top: 120px;
+    margin-bottom: 48px;
   }
 }
 
