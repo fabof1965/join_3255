@@ -15,9 +15,7 @@ body:has(dialog:modal) {
 
 input:focus {
   outline: 1.5px solid var(--primary-color);
-  outline-offset: 2px;
   border-radius: 4px;
-  border-bottom: 2px solid beige;
 }
 
 .input-content-container:focus-within {
