@@ -111,7 +111,8 @@ export async function userLogin(event) {
     if (snapshot.exists()) {
         userData = snapshot.val();
     }
-    storeLoggedInUser({ name: userData.name, email: userCredential.user.email }); hideLoginErrors(); document.getElementById('auth-form').reset();
+    storeLoggedInUser({ name: userData.name, email: userCredential.user.email }); hideLoginErrors();
+    document.getElementById('auth-form').reset();
     window.location.href = './pages/summary.html';
 }
 
