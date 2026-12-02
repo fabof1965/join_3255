@@ -1,13 +1,3 @@
-.board-layout {
-  max-width: 1440px;
-}
-
-@media(min-width: 1440px) {
-  .board-layout {
-    width: calc(100% - var(--padding-left-right));
-  }
-}
-
 .board-container {
   display: var(--flex);
   flex-direction: var(--column-direction);
@@ -22,6 +12,12 @@
 @media(max-width: 950px) {
   .board-container {
     padding: var(--padding);
+  }
+}
+
+@media(min-width: 1550px) {
+  .board-container {
+    padding-right: var(--zero);
   }
 }
 
