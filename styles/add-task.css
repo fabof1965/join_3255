@@ -447,17 +447,17 @@ textarea:focus-visible,
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: 4px;
+}
 
-  .profile-badge {
-    display: var(--flex);
-    align-items: var(--center);
-    justify-content: var(--center);
-    width: var(--small-user-badge-width);
-    height: var(--small-user-badge-width);
-    border-radius: var(--border-radius-circular);
-    color: var(--white-color);
-    flex-shrink: var(--zero);
-  }
+.profile-badge {
+  display: var(--flex);
+  align-items: var(--center);
+  justify-content: var(--center);
+  width: var(--small-user-badge-width);
+  height: var(--small-user-badge-width);
+  border-radius: var(--border-radius-circular);
+  color: var(--white-color);
+  flex-shrink: var(--zero);
 }
 
 .selected-contact-badges.has-selected-contacts {

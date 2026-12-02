@@ -100,8 +100,8 @@
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
-  width: var(--small-user-badge-width);
-  height: var(--small-user-badge-width);
+  width: var(--small-contact-badge-width);
+  height: var(--small-contact-badge-width);
   border-radius: var(--border-radius-circular);
   border: var(--user-badge-border);
   color: var(--white-color);
