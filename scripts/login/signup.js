@@ -1,9 +1,9 @@
 import { createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js';
 import { ref, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
-import { auth, db } from "./firebaseInit.js";
+import { auth, db } from "../shared/firebaseInit.js";
 import { initLoginEventListeners, initPasswordToggleEventListeners } from './login.js';
 import { initRegistrationInputEventListeners, setEmailExistsFeedback, acceptPrivacyPolicy, resetPrivacyPolicyCheckboxError } from './signupErrors.js'
-import { validateNameInput, validateEmailInput, validatePasswordInput, validateConfirmPasswordInput, validateRequiredInput } from './inputValidation.js'
+import { validateNameInput, validateEmailInput, validatePasswordInput, validateConfirmPasswordInput, validateRequiredInput } from '../shared/inputValidation.js'
 
 document.getElementById("checkbox").addEventListener("keyup", (event) => {
     handleCheckboxChangeOnEnter(event);

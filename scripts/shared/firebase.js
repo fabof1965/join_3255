@@ -101,3 +101,10 @@ async function deleteData(path = "") {
     throw error;
   }
 }
+
+Object.assign(globalThis, {
+  getData,
+  postData,
+  patchData,
+  deleteData
+});

@@ -1,6 +1,16 @@
+h1{
+  font-size: var(--legalpages-heading);
+}
+
 h2, h3 {
   color: var(--primary-color);
-  font-size: var(--legal-notice-subheading-font-size);
+  font-size: var(--legalpages-subheeading-font-size);
+}
+
+@media (min-width: 951px) {
+  .legal-notice-content {
+    height: calc(100dvh - var(--header-height));
+  }
 }
 
 .legal-notice-content {
@@ -10,12 +20,6 @@ h2, h3 {
   padding: var(--padding);
   width: var(--full);
   overflow-y: auto;
-}
-
-.back-btn-container {
-  display: var(--flex);
-  width: var(--full);
-  justify-content: flex-end;
 }
 
 .legal-notice-header {
@@ -32,16 +36,22 @@ h2, h3 {
 
 .legal-back-button {
   border-radius: var(--border-radius-circular);
-  display: var(--flex);
-  align-items: var(--center);
-  justify-content: var(--center);
-  width: var(--back-btn-image-dimensions);
-  height: var(--back-btn-image-dimensions);
+  display: none;
 }
 
 .legal-back-button:hover, .legal-back-button:focus {
   background-color: var(--secondary-color);
   box-shadow: unset;
+}
+
+@media(max-width: 950px) {
+  .legal-back-button {
+    display: flex;
+    border-radius: var(--border-radius-circular);
+    padding: 0;
+    background-color: transparent;
+    border: none;
+  }
 }
 
 .indemnity {

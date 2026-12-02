@@ -149,7 +149,7 @@ function formatDate(dateString) {
  * @returns {Promise<void>}
  */
 async function loadUserName() {
-  const { auth } = await import("./firebaseInit.js");
+  const { auth } = await import("../shared/firebaseInit.js");
   await auth.authStateReady();
   const uid = auth.currentUser?.uid;
   const user = uid ? await getData("users/" + uid) : null;

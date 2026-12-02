@@ -227,3 +227,10 @@ function redirectToLogin() {
 function setPageStylesAfterLogin() {
     setTimeout(() => { document.body.style.display = "flex"; document.body.style.flexDirection = "column"; }, 1);
 }
+
+Object.assign(globalThis, {
+    closeDialogOnOutsideClick,
+    getInitials,
+    setBadgeBackgroundColor,
+    sortContactsByName
+});

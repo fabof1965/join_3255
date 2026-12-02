@@ -46,6 +46,11 @@
   display: var(--none-attribute);
 }
 
+.task-card-dialog .add-task-dialog-content {
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
 .task-card-dialog-content {
   width: var(--full);
   max-height: 80dvh;
@@ -53,7 +58,7 @@
   display: var(--flex);
   flex-direction: var(--column-direction);
   gap: 24px;
-  padding: 16px;
+  padding: 32px;
 }
 
 .task-card-dialog-header,
@@ -104,7 +109,7 @@
 }
 
 #task-card-dialog-title {
-  font-size: var(--large-font-size);
+  font-size: var(--task-overlay-title-font-size);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -123,6 +128,10 @@
 .task-card-dialog-row strong,
 .task-card-dialog-section h3 {
   color: var(--menu-color);
+}
+
+.task-card-dialog-row strong {
+  flex: 0 0 90px;
 }
 
 .task-overlay-priority {

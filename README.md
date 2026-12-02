@@ -25,10 +25,15 @@ Join is a Kanban-style task management web app. Users can sign up, log in (or us
 ```
 join_3255/
 ├── index.html          # Login page
-├── script.js           # Shared scripts
 ├── style.css           # Shared styles
 ├── pages/              # summary, board, addTask, contacts, help, legal notice, privacy policy
-├── scripts/            # JavaScript modules (login, signup, board, contacts, firebase, ...)
+├── scripts/
+│   ├── shared/         # Scripts used across pages
+│   ├── addTask/        # Task creation
+│   ├── login/          # Login and signup
+│   ├── board/          # Board
+│   ├── contacts/       # Contacts
+│   └── summary/        # Summary
 ├── styles/             # CSS files per page/component
 ├── assets/             # fonts, icons, images
 └── .github/workflows/  # FTP deployment

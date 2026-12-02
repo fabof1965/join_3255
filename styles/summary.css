@@ -8,13 +8,7 @@
 }
 
 .summary-container {
-    display: var(--flex);
-    flex-direction: var(--column-direction);
-    justify-content: var(--center);
-    align-items: var(--center);
-    width: var(--full);
     padding: var(--padding);
-    container-type: inline-size;
 }
 
 .greeting-container {
@@ -28,7 +22,7 @@
 
 .greeting {
     display: var(--flex);
-    justify-content: var(--center);
+    justify-content: flex-start;
     align-items: var(--center);
 }
 
@@ -107,6 +101,8 @@
     grid-template-rows: repeat(2, var(--summary-card-size));
     gap: var(--gap-large);
     width: fit-content;
+    align-self: flex-start;
+    margin-left: var(--padding-left-right);
 }
 
 @media(max-width: 950px) {

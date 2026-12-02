@@ -2,7 +2,8 @@
   display: var(--flex);
   flex-direction: var(--column-direction);
   animation: bg-change var(--bg-change-duration) ease-in forwards;
-  height: 100dvh;
+  min-height: 100dvh;
+  overflow-y: auto;
 }
 
 @keyframes bg-change {
@@ -44,12 +45,10 @@
   .auth-header {
     justify-content: var(--center);
     padding: 0;
-    margin-bottom: 64px;
-    margin-top: -64px;
+    margin-bottom: 32px;
     z-index: 9999;
   }
 }
-
 .auth-btn {
   background-color: var(--primary-color);
   color: white;
@@ -95,6 +94,13 @@
   .auth-form {
     margin-bottom: 0;
     width: var(--full);
+  }
+}
+
+@media (max-width: 950px) and (max-height: 900px) {
+  .auth-form {
+    margin-top: 120px;
+    margin-bottom: 48px;
   }
 }
 
@@ -276,8 +282,6 @@
   width: var(--full);
   flex-shrink: var(--zero);
   padding: var(--padding);
-  position: fixed;
-  bottom: 0;
 }
 
 .legal-wrapper {

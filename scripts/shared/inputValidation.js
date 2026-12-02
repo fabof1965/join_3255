@@ -5,6 +5,45 @@ const invalidEmailMsg = "Please enter a valid email address.";
 const invalidPhoneMsg = "Please enter a valid phone number.";
 const pwTooShortMsg = "Password should be at least 6 characters.";
 const pwMismatchMsg = "Passwords do not match.";
+const pastDateMsg = "Please choose a valid date (today or later).";
+
+/**
+ * @description Returns today's date in the local YYYY-MM-DD format used by date inputs.
+ * @returns {string}
+ */
+function getTodayDateString() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+/**
+ * @description Sets today's date as the earliest selectable date.
+ * @param {HTMLInputElement} input
+ */
+export function setDateInputMinimum(input) {
+    input.min = getTodayDateString();
+}
+
+/**
+ * @description Validates a date input, rejecting dates before today.
+ * @param {string} inputId
+ * @param {string} errorFieldId
+ * @returns {boolean} True if the input contains a valid date that is not in the past.
+ */
+export function validateDateInput(inputId, errorFieldId) {
+    const input = document.getElementById(inputId);
+    const errorField = document.getElementById(errorFieldId);
+    setDateInputMinimum(input);
+
+    const valid = Boolean(input.value) && input.value >= input.min;
+    const message = !input.value ? requiredMsg : valid ? '' : pastDateMsg;
+    errorField.textContent = message;
+    input.setAttribute('aria-invalid', String(!valid));
+    return valid;
+}
 
 /**
  * @description Updates the error message and border for one signup input.

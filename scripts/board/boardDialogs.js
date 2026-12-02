@@ -37,9 +37,8 @@ document.addEventListener("submit", async (event) => {
     event.preventDefault();
     const savedTask = submitEditedTask(event);
     if (!savedTask) return;
-    submitEditedTask(event);
   }
-  closeAddTaskDialog();
+  closeAddTaskDialog(form.closest("dialog"));
 });
 
 /**
@@ -50,6 +49,7 @@ function processNewCreatedTask() {
   const newTaskData = allTasks[allTasks.length - 1];
   const newTaskElement = createNewTaskElement(newTaskData);
   appendTaskListByTaskElement(newTaskData, newTaskElement);
+  setBadgeBackgroundColor();
 }
 
 /**
@@ -135,7 +135,7 @@ async function openAddTaskDialog(status) {
  */
 function initAddTaskDialogListeners(addTaskDialog) {
   closeDialogOnOutsideClick(addTaskDialog);
-  addTaskDialog.querySelector(".close-btn").addEventListener("click", () => closeAddTaskDialog());
+  addTaskDialog.querySelector(".close-btn").addEventListener("click", () => closeAddTaskDialog(addTaskDialog));
   document.querySelector(".btn-clear").addEventListener("click", () => resetForm());
 }
 
@@ -167,7 +167,7 @@ function fillFormElementsWithTaskData(task) {
  * @returns {Promise<void>}
  */
 async function openAddTaskDialogInEditMode(task) {
-  const addTaskDialog = document.getElementById("add-task-dialog");
+  const addTaskDialog = document.getElementById("task-card-dialog");
   editingTaskId = task.id;
   newTaskStatus = task.status;
   newTaskSubtasks = (await getData(`tasks/${task.id}/subtasks`) || []).map((subtask) => ({ ...subtask, }));
@@ -176,10 +176,9 @@ async function openAddTaskDialogInEditMode(task) {
   taskForm.classList.add(dialogModes.editTaskMode);
   await initContactsOnForm(taskForm);
   fillFormElementsWithTaskData(task);
+  renderSelectedContactBadges(taskForm);
   renderNewSubtasks();
   initAddTaskDialogListeners(addTaskDialog);
-  closeDialogOnOutsideClick(addTaskDialog);
-  addTaskDialog.showModal();
 }
 
 /**
@@ -198,14 +197,18 @@ function checkContactsFromTask(task) {
 }
 
 /**
- * @description Closes and resets the add task dialog.
+ * @description Closes and resets the dialog that contains the task form (add dialog or task card dialog in edit mode).
+ * @param {HTMLDialogElement} [addTaskDialog] - The dialog to close. Defaults to the add task dialog.
  */
-function closeAddTaskDialog() {
-  const addTaskDialog = document.getElementById("add-task-dialog");
+function closeAddTaskDialog(addTaskDialog = document.getElementById("add-task-dialog")) {
   if (!addTaskDialog) return;
   editingTaskId = "";
   newTaskStatus = "toDo";
   newTaskSubtasks = [];
+  if (addTaskDialog.id === "task-card-dialog") {
+    closeTaskCardDialog();
+    return;
+  }
   addTaskDialog.close();
 }
 
@@ -218,9 +221,15 @@ function closeAddTaskDialog() {
  */
 function submitEditedTask(event) {
   const form = event.target;
-  if (!isAddTaskFormValid(form)) return false;
+  if (!isAddTaskFormValid(form)) {
+    console.warn("Edit task: Formular ungültig (Titel, Datum oder Kategorie leer)");
+    return false;
+  }
   const taskIndex = allTasks.findIndex((task) => task.id === editingTaskId);
-  if (taskIndex === -1) return false;
+  if (taskIndex === -1) {
+    console.warn("Edit task: keine Task mit editingTaskId gefunden:", editingTaskId);
+    return false;
+  }
   const taskToUpdate = updateTaskFromForm(allTasks[taskIndex]);
   allTasks[taskIndex] = taskToUpdate;
   updateTaskCardContent(taskToUpdate);
@@ -296,13 +305,12 @@ async function deleteTaskCard(taskCardId) {
 }
 
 /**
- * @description Closes the task detail dialog and opens the add task dialog pre-filled in edit mode for the currently opened task.
+ * @description Replaces the content of the open task detail dialog with the task form, pre-filled in edit mode.
  * @returns {void}
  */
 function editTaskCard() {
   const task = allTasks.find((task) => task.id === openedTaskId);
   if (!task) return;
-  closeTaskCardDialog();
   openAddTaskDialogInEditMode(task);
 }
 
