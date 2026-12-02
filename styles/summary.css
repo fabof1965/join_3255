@@ -55,6 +55,9 @@
     .greeting-container {
         flex-direction: var(--column-direction);
         position: fixed;
+        left: var(--padding-left-right);
+        right: var(--padding-left-right);
+        width: auto;
         top: 50%;
         opacity: 1;
         transform: translateY(-50%);
