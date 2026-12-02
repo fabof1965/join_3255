@@ -20,12 +20,6 @@ h2 {
   height: 100dvh;
 }
 
-.back-btn-container {
-  display: var(--flex);
-  width: var(--full);
-  justify-content: flex-end;
-}
-
 .privacy-policy-header {
   display: var(--flex);
   align-items: var(--center);
@@ -40,11 +34,17 @@ h2 {
 }
 
 .privacy-policy-back-button {
-  border-radius: var(--border-radius-circular);
-  display: var(--flex);
-  align-items: var(--center);
-  width: var(--back-btn-image-dimensions);
-  height: var(--back-btn-image-dimensions);
+  display: none;
+}
+
+@media(max-width: 950px) {
+  .privacy-policy-back-button {
+    display: flex;
+    border-radius: var(--border-radius-circular);
+    padding: 0;
+    background-color: transparent;
+    border: none;
+  }
 }
 
 .privacy-policy-back-button:hover, .privacy-policy-back-button:focus {
