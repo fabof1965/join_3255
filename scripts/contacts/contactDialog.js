@@ -1,3 +1,5 @@
+import { sortAllContactsByName } from "./contacts.js";
+
 eventHandler();
 
 /**
@@ -64,7 +66,7 @@ function getAddContactDialog() {
 /**
  * @description Opens the dialog that makes it possile to create a new contact.
  */
-function openContactDialog() {
+export function openContactDialog() {
     const dialog = getAddContactDialog();
     dialog.showModal();
     closeDialogOnOutsideClick(dialog, closeContactDialog);
@@ -122,7 +124,7 @@ async function addNewContact() {
  * @param {number} indexContact
  * @returns {void}
  */
-function insertContact(contactList, newContactName, indexContact) {
+export function insertContact(contactList, newContactName, indexContact) {
     const initialLetter = newContactName.charAt(0).toUpperCase();
     const newContactElement = makeNewContactNode(indexContact);
     const initialLetterGroup = [...document.querySelectorAll(`[data-initial-letter="${initialLetter}"]`)];
@@ -168,7 +170,7 @@ function appendContactListByNewElement(initialLetter, newContactElement, contact
  * @param {number} indexContact
  * @returns {Node} contact node
  */
-function makeNewContactNode(indexContact) {
+export function makeNewContactNode(indexContact) {
     const newContactNode = document.createElement("article");
     newContactNode.classList.add("contact-card");
     newContactNode.id = "contact-card" + indexContact;

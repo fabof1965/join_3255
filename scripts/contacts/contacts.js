@@ -1,3 +1,5 @@
+import { openContactDialog,  } from "./contactDialog.js";
+
 function isMobile() {
     return window.matchMedia("(max-width: 950px)").matches;
 }
@@ -73,7 +75,7 @@ function initAllContactCardListeners() {
 /**
  * @description Sorts contact-data alphabetically by full name.
  */
-function sortAllContactsByName() {
+export function sortAllContactsByName() {
     allContacts.sort((contactA, contactB) => {
         const nameA = contactA.name.toUpperCase();
         const nameB = contactB.name.toUpperCase();
@@ -307,8 +309,6 @@ Object.assign(globalThis, {
     initContactCardListeners,
     initAllContactCardListeners,
     renderContacts,
-    insertContact,
-    makeNewContactNode,
     showContactDetail,
     hideContactDetail
 });
