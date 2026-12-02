@@ -23,7 +23,7 @@
   <script src="../script.js" defer></script>
   <script src="../scripts/addTaskForm.js" defer></script>
   <script src="../scripts/success-popup.js" defer></script>
-  <script type="module" src="../scripts/inputValidationListeners.js"></script>
+  <script type="module" src="../scripts/addTaskFormErrors.js"></script>
 </head>
 
 <body style="display: none">
@@ -47,7 +47,7 @@
 
         <label class="add-task-field">
           <strong>Due date</strong>
-          <input id="taskDueDate" name="dueDate" type="date" aria-label="Due date picker" />
+          <input id="taskDueDate" name="dueDate" type="date" tabindex="0" aria-label="Due date picker" />
           <small id="task-due-date-error" data-error="dueDate"></small>
         </label>
 

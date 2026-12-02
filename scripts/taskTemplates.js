@@ -282,7 +282,7 @@ function getTaskFormContentTemplate() {
 
         <label class="add-task-field">
           <strong>Due date</strong>
-          <input id="taskDueDate" name="dueDate" type="date" />
+          <input id="taskDueDate" name="dueDate" type="date" tabindex="0" />
           <small id="task-due-date-error" data-error="dueDate"></small>
         </label>
 

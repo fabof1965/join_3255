@@ -1,10 +1,10 @@
-const enterNameMsg = "Please enter your name.";
-const nameExistsMsg = "This Name already exists.";
-const enterEmailMsg = "Please enter your email.";
-const emailExistsMsg = "That email already exists.";
-const invalidEmailMsg = "Please enter a valid email address.";
-const enterPhoneMsg = "Please enter your phonenumber.";
-const phoneExistsMsg = "Please choose a different number.";
+export const enterNameMsg = "Please enter your name.";
+export const nameExistsMsg = "This Name already exists.";
+export const enterEmailMsg = "Please enter your email.";
+export const emailExistsMsg = "That email already exists.";
+export const invalidEmailMsg = "Please enter a valid email address.";
+export const enterPhoneMsg = "Please enter your phonenumber.";
+export const phoneExistsMsg = "Please choose a different number.";
 
 /**
  * Generates the HTML for the popover buttons (edit and delete) of a contact.
@@ -152,3 +152,14 @@ function getEditBadgeTemplate(initials) {
       <span id="badge-text" class="profile-badge-text" style="font-size: var(--large-font-size)">${initials}</span>
   `;
 }
+
+Object.assign(globalThis, {
+  getPopoverContent,
+  getContactCardTemplate,
+  getContactCardContentTemplate,
+  getFirstLetterTemplate,
+  getContactHeaderTemplate,
+  getContactBodyTemplate,
+  getContactInformationTemplate,
+  getEditBadgeTemplate
+});

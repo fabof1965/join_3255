@@ -184,3 +184,12 @@ function getInputFieldsForSignup() {
 function getPopupTemplate() {
   return `<dialog id="popup" class="popup" aria-live="polite"><h2></h2></dialog>`;
 }
+
+Object.assign(globalThis, {
+  getSidebarTemplate,
+  navigationBeforeLogin,
+  getHeaderContentTemplate,
+  getInputFieldsForLogin,
+  getInputFieldsForSignup,
+  getPopupTemplate
+});

@@ -44,3 +44,8 @@ function showPopup(message = "Task created") {
     popup.remove();
   }, 3000);
 }
+
+Object.assign(globalThis, {
+  showSuccessPopup,
+  showPopup
+});

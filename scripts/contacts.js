@@ -2,10 +2,10 @@ function isMobile() {
     return window.matchMedia("(max-width: 950px)").matches;
 }
 
-let allContacts = [];
-let editIndex = null;
+globalThis.allContacts = [];
+globalThis.editIndex = null;
 let isPreviouslyOpenedCard = false;
-let currentlyOpenedCard = null;
+globalThis.currentlyOpenedCard = null;
 
 document.addEventListener("DOMContentLoaded", initContacts);
 
@@ -301,3 +301,14 @@ function setButtonContent(defaultSource = "../assets/icons/new_contact.svg", new
         ? "Open popover menu with options to edit or delete the currently opened contact"
         : "Open Dialog to add a new contact");
 }
+
+Object.assign(globalThis, {
+    sortAllContactsByName,
+    initContactCardListeners,
+    initAllContactCardListeners,
+    renderContacts,
+    insertContact,
+    makeNewContactNode,
+    showContactDetail,
+    hideContactDetail
+});

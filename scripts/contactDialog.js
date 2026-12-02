@@ -381,3 +381,9 @@ async function removeContactFromTaskCard(contactName) {
 function getRemainingContacts(task, contactName) {
     return task.assignedContacts.filter((name) => name !== contactName);
 }
+
+Object.assign(globalThis, {
+    openContactDialog,
+    editExistingContact,
+    deleteContact
+});
