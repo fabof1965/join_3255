@@ -26,6 +26,12 @@
     align-items: var(--center);
 }
 
+@max-width: (950px) {
+    .greeting {
+        justify-content: var(--center);
+    }
+}
+
 @media(min-width: 1440px) {
     .summary-container {
         margin-bottom: auto;
