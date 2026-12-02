@@ -1,9 +1,20 @@
+.board-layout {
+  max-width: 1440px;
+}
+
+@media(min-width: 1440px) {
+  .board-layout {
+    width: calc(100% - var(--padding-left-right));
+  }
+}
+
 .board-container {
   display: var(--flex);
   flex-direction: var(--column-direction);
   gap: var(--gap-small);
   flex: 1;
-  padding: var(--board-container-padding);
+  padding: var(--padding);
+  padding-bottom: 0;
   overflow-y: auto;
   height: calc(100dvh - var(--padding-top-bottom) - var(--header-height) + 32px);
 }
@@ -98,6 +109,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap-medium);
   position: relative;
+  width: var(--full);
 }
 
 .board-columns[hidden] {
@@ -186,7 +198,7 @@
   border-radius: var(--element-design-border-radius);
   padding: var(--gap-small);
   position: relative;
-  min-height: 100dvh;
+  min-height: 50%;
 }
 
 @media(max-width: 950px) {
@@ -223,12 +235,13 @@
   box-shadow: var(--login-box-shadow);
   background-color: var(--white-color);
   cursor: grab;
-  flex: var(--zero) var(--zero) var(--task-card-dimensions);
+  flex:  var(--zero) var(--zero) 1;
+  overflow: hidden;
 }
 
-@media(max-width: 95px) {
+@media(max-width: 950px) {
   .task-card {
-    aspect-ratio: 1;
+    flex: var(--zero) var(--zero) 250px;
   }
 }
 
@@ -322,6 +335,7 @@
   display: var(--flex);
   align-items: var(--center);
   justify-content: space-between;
+  gap: var(--gap-small);
 }
 
 .task-priority {
@@ -332,8 +346,8 @@
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
-  width: clamp(32px, calc(29.714px + 0.714vw), 40px);
-  height: clamp(32px, calc(29.714px + 0.714vw), 40px);
+  width: 36px;
+  height: 36px;
   border-radius: var(--border-radius-circular);
   border: 1px solid var(--white-color);
   color: var(--white-color);
