@@ -46,6 +46,11 @@
   display: var(--none-attribute);
 }
 
+.task-card-dialog .add-task-dialog-content {
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
 .task-card-dialog-content {
   width: var(--full);
   max-height: 80dvh;
