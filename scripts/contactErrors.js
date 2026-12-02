@@ -1,5 +1,56 @@
+import {
+    validateEmailInput,
+    validatePhoneInput as validateContactPhoneInput,
+    validateRequiredInput
+} from './inputValidation.js';
+import {
+    enterNameMsg,
+    nameExistsMsg,
+    enterEmailMsg,
+    emailExistsMsg,
+    invalidEmailMsg,
+    enterPhoneMsg,
+    phoneExistsMsg
+} from './contactTemplates.js';
+
 initPhoneFilter();
 setErrEventListeners();
+
+const contactFieldListeners = [
+    {
+        inputId: 'name',
+        addListener: () => validateRequiredInput('name', 'name-err-msg', 'wrong-name-border')
+    },
+    {
+        inputId: 'email',
+        addListener: () => validateEmailInput('email', 'email-err-msg')
+    },
+    {
+        inputId: 'phone',
+        addListener: () => validateContactPhoneInput('phone', 'phone-err-msg')
+    },
+    {
+        inputId: 'existing-contact-name',
+        addListener: () => validateRequiredInput(
+            'existing-contact-name',
+            'existing-contact-name-err-msg',
+            'existing-contact-wrong-name-border'
+        )
+    },
+    {
+        inputId: 'existing-contact-email',
+        addListener: () => validateEmailInput('existing-contact-email', 'existing-contact-email-err-msg')
+    },
+    {
+        inputId: 'existing-contact-phone',
+        addListener: () => validateContactPhoneInput('existing-contact-phone', 'existing-contact-phone-err-msg')
+    }
+];
+
+contactFieldListeners.forEach(({ inputId, addListener }) => {
+    const input = document.getElementById(inputId);
+    if (input) input.addEventListener('blur', addListener);
+});
 
 const ADD_CONTACT_FIELD_IDS = {
     name: ['name-err-msg', 'wrong-name-border'],
@@ -182,3 +233,9 @@ function validatePhoneInput(input, errorMsg, border) {
     errorMsg.classList.toggle('visibility-hidden', !invalid);
     border.classList.toggle('error-message-border-bottom', invalid);
 }
+
+Object.assign(globalThis, {
+    contactFormHasBlankFields,
+    contactFormHasValidationErrors,
+    resetContactFormErrors
+});
