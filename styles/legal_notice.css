@@ -7,19 +7,13 @@ h2, h3 {
   font-size: var(--legalpages-subheeading-font-size);
 }
 
-@media (min-width: 951px) {
-  .legal-notice-content {
-    height: calc(100dvh - var(--header-height));
-  }
-}
-
 .legal-notice-content {
+  flex: 1;
+  min-width: var(--zero);
   display: var(--flex);
   flex-direction: var(--column-direction);
   gap: var(--gap-medium);
   padding: var(--padding);
-  width: var(--full);
-  overflow-y: auto;
 }
 
 .legal-notice-header {
