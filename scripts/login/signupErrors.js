@@ -1,4 +1,4 @@
-import { setInputFieldFeedback, validateEmailInput, validatePasswordInput, validateNameInput, validateConfirmPasswordInput } from './inputValidation.js';
+import { setInputFieldFeedback, validateEmailInput, validatePasswordInput, validateNameInput, validateConfirmPasswordInput } from '../shared/inputValidation.js';
 
 const emailInUse = "Email already in use.";
 

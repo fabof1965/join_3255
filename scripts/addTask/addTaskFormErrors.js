@@ -2,7 +2,7 @@ import {
     setDateInputMinimum,
     validateDateInput,
     validateRequiredInput
-} from './inputValidation.js';
+} from '../shared/inputValidation.js';
 
 const taskFieldErrorIds = {
     taskTitleInput: 'task-title-error',

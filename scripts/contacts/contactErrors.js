@@ -2,7 +2,7 @@ import {
     validateEmailInput,
     validatePhoneInput as validateContactPhoneInput,
     validateRequiredInput
-} from './inputValidation.js';
+} from '../shared/inputValidation.js';
 import {
     enterNameMsg,
     nameExistsMsg,
