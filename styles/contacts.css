@@ -64,7 +64,7 @@
 }
 
 .letter {
-  padding: 16px calc(var(--padding-small) + 12px);
+  padding: 16px calc(var(--padding-small) + 18px);
   font-size: 24px;
 }
 
