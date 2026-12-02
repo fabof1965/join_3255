@@ -262,12 +262,19 @@
 }
 
 .btn-open-popover-menu {
-  display: var(--flex);
+  display: var(--none-attribute);
   align-items: var(--center);
   justify-content: var(--center);
   background-color: var(--secondary-color);
   box-shadow: var(--login-box-shadow);
 }
+
+@media(max-width: 950px) {
+  .btn-open-popover-menu {
+    display: var(--flex);
+  }
+}
+
 
 .task-card-drag-icon {
   color: var(--greeting-text-color);
