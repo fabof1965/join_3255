@@ -60,10 +60,22 @@
   width: var(--full);
 }
 
+#add-task-title{
+  width: var(--full);
+  font-size: 48px;
+}
+
+.close-icon-container{
+  width: var(--full);
+  display: var(--flex);
+  justify-content: flex-end;
+}
+
 .add-task-header {
   display: var(--flex);
   align-items: var(--center);
   justify-content: space-between;
+  flex-direction: column;
   padding: var(--padding);
   padding-bottom: var(--zero);
   position: sticky;
