@@ -176,7 +176,8 @@
   --user-badge-border: 2px solid var(--white-color);
 
   /*legal-notice and privacy-policy*/
+  --legalpages-heading: clamp(32px, calc(24px + 2.5vw), 64px);
   --legal-notice-headline-font-size: var(--large-font-size);
-  --legal-notice-subheading-font-size: var(--medium-font-size);
+  --legalpages-subheeading-font-size: clamp(20px, calc(16.571px + 1.071vw), 32px);
   --no-text-wrap: nowrap;
 }

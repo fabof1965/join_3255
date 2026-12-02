@@ -1,3 +1,7 @@
+h1{
+  font-size: var(--legalpages-heading);
+}
+
 .help-content {
     flex: 1;
     min-width: var(--zero);
@@ -14,13 +18,7 @@
         align-items: var(--center);
         width: var(--full);
         margin-bottom: var(--margin-medium);
-
-        .help-title {
-            font-size: var(--legal-notice-headline-font-size);
-            font-weight: 700;
-            line-height: 1;
-        }
-
+        
         .back-btn {
             display: var(--flex);
             align-items: var(--center);
@@ -53,7 +51,7 @@
         gap: var(--gap-medium);
 
         h2 {
-            font-size: var(--legal-notice-subheading-font-size);
+            font-size: var(--legalpages-subheeading-font-size);
             font-weight: 700;
             line-height: 1.2;
             color: var(--primary-color);
@@ -77,7 +75,7 @@
             gap: var(--gap-large);
 
             .step-number {
-                font-size: var(--legal-notice-subheading-font-size);
+                font-size: var(--legalpages-subheeading-font-size);
                 font-weight: 700;
                 line-height: 1.2;
                 color: var(--primary-color);

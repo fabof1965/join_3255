@@ -2,9 +2,13 @@ body {
   overflow: hidden;
 }
 
+h1{
+  font-size: var(--legalpages-heading);
+}
+
 h2 {
   color: var(--primary-color);
-  font-size: var(--legal-notice-subheading-font-size);
+  font-size: var(--legalpages-subheeading-font-size);
 }
 
 .privacy-policy-content {
