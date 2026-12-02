@@ -40,6 +40,7 @@ document.addEventListener('submit', (event) => {
 
     setDateInputMinimum(dateInput);
     if (dateInput.value && dateInput.value < dateInput.min) {
+        validateDateInput(dateInput.id, taskFieldErrorIds[dateInput.id]);
         event.preventDefault();
         event.stopPropagation();
     }
