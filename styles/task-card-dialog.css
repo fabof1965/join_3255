@@ -53,7 +53,7 @@
   display: var(--flex);
   flex-direction: var(--column-direction);
   gap: 24px;
-  padding: 16px;
+  padding: 32px;
 }
 
 .task-card-dialog-header,
