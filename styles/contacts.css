@@ -180,7 +180,6 @@
   padding: var(--padding-small);
   border-radius: var(--border-radius-circular);
   color: var(--white-color);
-  margin: var(--content-limit-margin);
 }
 
 .detail-header {
