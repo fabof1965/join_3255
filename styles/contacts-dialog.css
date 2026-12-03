@@ -325,13 +325,17 @@ input {
 
 /* add & edit contact dialog – desktop layout */
 @media (min-width: 951px) {
+  .contact-form {
+    justify-content: space-evenly;
+  }
+
   #contact-form .badge-image-container,
   #edit-contact-form .edit-badge-image-container {
-    margin: 40px auto 48px;
+    margin: 0 auto;
   }
 
   .contact-form .btn-container {
-    margin-top: 32px;
+    margin: 0;
   }
 
   #contact-form .cancel-btn,
