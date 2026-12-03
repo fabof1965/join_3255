@@ -11,6 +11,7 @@
   right: var(--zero);
   top: var(--zero);
   bottom: var(--zero);
+  max-height: 100dvh;
   left: auto;
   border-radius: var(--dialog-right-edge-border-radius);
   box-shadow: var(--login-box-shadow);
@@ -47,28 +48,44 @@
   .add-task-dialog[open] {
     transform: translateX(-50%);
     border-radius: var(--dialog-border-radius);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-y: auto;
 
     @starting-style {
       transform: translateX(100%);
     }
   }
+
+  .add-task-dialog .form-content {
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
 }
+
 
 .add-task-dialog-content {
   display: flex;
   flex-direction: column;
   width: var(--full);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: var(--transparent-color);
+  border: var(--none-attribute);
+  cursor: pointer;
 }
 
 #add-task-title{
   width: var(--full);
   font-size: 48px;
-}
-
-.close-icon-container{
-  width: var(--full);
-  display: var(--flex);
-  justify-content: flex-end;
 }
 
 .add-task-header {
@@ -93,7 +110,13 @@
   flex-direction: var(--column-direction);
   align-items: var(--center);
   gap: var(--gap-small);
- overflow: hidden;
+  max-height: 900px;
+  overflow-y: auto;
+}
+
+.add-task-dialog .form-content {
+  justify-content: flex-start;
+  overflow: hidden;
 }
 
 .form-buttons {
