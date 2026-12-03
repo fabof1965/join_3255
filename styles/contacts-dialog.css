@@ -142,7 +142,6 @@ dialog[open]::backdrop {
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
-  margin: var(--zero) auto auto;
   background-color: var(--badge-dialog-background-color);
   border-radius: var(--border-radius-circular);
   width: 120px;
@@ -325,11 +324,6 @@ input {
 
 /* add & edit contact dialog – desktop layout */
 @media (min-width: 951px) {
-  #contact-form .badge-image-container,
-  #edit-contact-form .edit-badge-image-container {
-    margin: 40px auto 48px;
-  }
-
   .contact-form .btn-container {
     margin-top: 32px;
   }
