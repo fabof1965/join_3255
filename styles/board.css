@@ -170,6 +170,17 @@
   height: 30px;
 }
 
+@media (max-width: 950px) {
+  .column-header .status-btn img {
+    display: var(--none-attribute);
+  }
+
+  .column-header .status-btn{
+    display: var(--flex);
+    background: url("../assets/icons/plus_button_mobile.svg") no-repeat center;
+  }
+}
+
 .status-category{
   width: var(--small-user-badge-width);
   height: 36px;
