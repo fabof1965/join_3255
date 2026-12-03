@@ -3,9 +3,9 @@
   height: 100dvh;
   transform: translateX(100%);
   transition: display 300ms allow-discrete,
-              opacity 300ms ease-in-out,
-              overlay 300ms allow-discrete,
-              transform 300ms ease-in-out;
+    opacity 300ms ease-in-out,
+    overlay 300ms allow-discrete,
+    transform 300ms ease-in-out;
   border: var(--none-attribute);
   top: var(--zero);
   right: var(--zero);
@@ -34,35 +34,24 @@
   .add-task-dialog {
     top: var(--header-height);
     bottom: 64px;
+    left: 50%;
+    right: auto;
     width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
     height: auto;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
   }
 
-  .add-task-dialog {
-    left: 50%;
-    right: auto;
-  }
-
   .add-task-dialog[open] {
     transform: translateX(-50%);
     border-radius: var(--dialog-border-radius);
     flex-direction: column;
-    justify-content: flex-start;
     align-items: stretch;
-    overflow-y: auto;
+    overflow: hidden;
 
     @starting-style {
       transform: translateX(100%);
     }
-  }
-
-  .add-task-dialog .form-content {
-    min-height: 0;
-    max-height: none;
-    height: auto;
-    overflow: visible;
   }
 }
 
@@ -72,6 +61,7 @@
   flex-direction: column;
   width: var(--full);
   position: relative;
+  min-height: 0;
 }
 
 .close-btn {
@@ -83,7 +73,7 @@
   cursor: pointer;
 }
 
-#add-task-title{
+#add-task-title {
   width: var(--full);
   font-size: 48px;
 }
@@ -110,7 +100,8 @@
   flex-direction: var(--column-direction);
   align-items: var(--center);
   gap: var(--gap-small);
-  max-height: 900px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -118,13 +109,22 @@
   justify-content: flex-start;
 }
 
+.add-task-dialog .form-content {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  justify-content: space-between;
+}
+
 .form-buttons {
   margin-left: auto;
   width: var(--full);
+  flex-shrink: 0;
 }
 
 .add-task-form.edit-task .btn-clear {
-    display: var(--none-attribute);
+  display: var(--none-attribute);
 }
 
 .add-task-form.edit-task .form-buttons {

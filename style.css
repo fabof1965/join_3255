@@ -63,6 +63,13 @@ button {
   cursor: pointer;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: "Open Sans", sans-serif;
+}
+
 .header {
   display: var(--flex);
   justify-content: space-between;

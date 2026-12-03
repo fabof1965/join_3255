@@ -277,7 +277,8 @@ input {
 }
 
 .cancel-btn,
-.create-contact-btn {
+.create-contact-btn,
+.delete-contact-btn {
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
@@ -295,41 +296,63 @@ input {
   }
 }
 
-.trash-btn {
-  display: var(--none-attribute);
-}
-
-@media (max-width: 500px) {
-  .cancel-btn {
-    display: var(--none-attribute);
-  }
-
-  .trash-btn {
-    display: var(--flex);
-    justify-content: var(--center);
-    align-items: var(--center);
-    gap: var(--gap-small);
-    border-radius: var(--element-design-border-radius);
-    color: var(--guest-login-button-text-color);
-    font-size: var(--small-font-size);
-    border: var(--guest-login-button-border);
-  }
-
-  .trash-btn:hover {
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
-  }
-}
-
 .create-contact-btn {
   background-color: var(--primary-color);
   color: var(--white-color);
   border: var(--none-attribute);
 }
 
+.cancel-btn svg,
+.create-contact-btn svg {
+  flex-shrink: 0;
+}
+
 .cancel-svg {
   fill: var(--menu-color);
   stroke: var(--menu-color);
+}
+
+.delete-contact-btn {
+  background-color: var(--white-color);
+  padding: 16px 16px;
+}
+
+.delete-contact-btn:hover,
+.delete-contact-btn:focus-visible {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* add & edit contact dialog – desktop layout */
+@media (min-width: 951px) {
+  #contact-form .badge-image-container,
+  #edit-contact-form .edit-badge-image-container {
+    margin: 40px auto 48px;
+  }
+
+  .contact-form .btn-container {
+    margin-top: 32px;
+  }
+
+  #contact-form .cancel-btn,
+  #contact-form .create-contact-btn,
+  #edit-contact-form .delete-contact-btn,
+  #edit-contact-form .save-edited-contact-btn {
+    font-size: var(--medium-font-size);
+    height: 58px;
+    padding: 0 16px;
+  }
+
+  #contact-form .cancel-btn,
+  #edit-contact-form .delete-contact-btn {
+    min-width: 104px;
+  }
+
+  #contact-form .create-contact-btn,
+  #edit-contact-form .save-edited-contact-btn {
+    min-width: 170px;
+    gap: 24px;
+  }
 }
 
 .cancel-btn:hover,
