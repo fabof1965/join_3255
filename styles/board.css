@@ -166,8 +166,8 @@
 }
 
 .column-header .status-btn img {
-  width: var(--full);
-  height: var(--full);
+  width: 30px;
+  height: 30px;
 }
 
 .status-category{
