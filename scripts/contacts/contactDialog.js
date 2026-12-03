@@ -32,7 +32,21 @@ function handleClickEvents() {
         if (event.target.closest(".btn-close-edit-dialog")) {
             closeDialogHandler(event, closeEditContactDialog);
         }
+        if (event.target.closest(".btn-delete-edit-contact")) {
+            deleteContactFromEditDialog();
+        }
     });
+}
+
+/**
+ * @description Deletes the contact that is currently opened in the edit dialog and closes the dialog.
+ * @returns {Promise<void>}
+ */
+async function deleteContactFromEditDialog() {
+    const indexToDelete = editIndex;
+    closeEditContactDialog();
+    editIndex = null;
+    await deleteContact(indexToDelete);
 }
 
 /**
@@ -327,21 +341,6 @@ async function deleteContact(indexContact) {
     renderContacts();
     initAllContactCardListeners();
     showSuccessPopup('Contact successfully deleted');
-}
-
-/**
- * @description Removes the contact card visually from the contact list.
- * @param {number} indexContact
- * @param {object} contactToRemove
- */
-function removeContactCard(indexContact, contactToRemove) {
-    const firstLetter = contactToRemove.name.charAt(0).toUpperCase();
-    const contactCard = document.getElementById("contact-card" + indexContact);
-    const sameInitialContacts = allContacts.filter((contact) => contact.name.charAt(0).toUpperCase() === firstLetter);
-    if (sameInitialContacts.length === 1) {
-        document.querySelectorAll('[data-letter="' + firstLetter + '"]').forEach((element) => element.remove());
-    }
-    contactCard.remove();
 }
 
 /**
