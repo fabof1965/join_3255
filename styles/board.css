@@ -124,6 +124,7 @@
   width: var(--full);
   gap: var(--gap-small);
   margin-bottom: var(--gap-medium);
+  padding-inline: var(--gap-small);
 }
 
 .column-header.mobile {
@@ -141,7 +142,7 @@
 }
 
 .column-header h2 {
-  font-size: var(--small-font-size);
+  font-size: var(--board-column-title-font-size);
   color: var(--menu-color);
 }
 
@@ -156,6 +157,24 @@
   background: var(--none-attribute);
   font-size: var(--large-font-size);
   font-weight: bold;
+}
+
+.column-header .status-btn,
+.column-header .placeholder-done {
+  width: var(--board-add-button-size);
+  height: var(--board-add-button-size);
+  margin-right: var(--gap-small);
+}
+
+.column-header .status-btn {
+  padding: var(--zero);
+  border: var(--none-attribute);
+  cursor: pointer;
+}
+
+.column-header .status-btn img {
+  width: var(--full);
+  height: var(--full);
 }
 
 .status-category{
