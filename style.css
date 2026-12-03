@@ -59,11 +59,14 @@ form {
   max-width: var(--form-max-width);
 }
 
+button {
+  cursor: pointer;
+}
+
 button,
 input,
 select,
 textarea {
-  cursor: pointer;
   font-family: "Open Sans", sans-serif;
 }
 
