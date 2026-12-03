@@ -8,7 +8,9 @@ dialog {
   max-width: 500px;
   position: fixed;
   top: var(--zero);
+  bottom: var(--zero);
   box-shadow: var(--none-attribute);
+  overflow: hidden;
   transition:
     display 300ms allow-discrete,
     opacity 300ms ease-in-out,
@@ -64,10 +66,14 @@ dialog[open]::backdrop {
 .dialog-header {
   display: var(--flex);
   flex-direction: var(--column-direction);
+  justify-content: var(--center);
   width: var(--full);
   background-color: var(--primary-color);
   align-items: var(--center);
   height: 33%;
+  max-height: 362px;
+  min-height: 300px;
+  position: relative;
 }
 
 .dialog-header-content {
@@ -93,8 +99,6 @@ dialog[open]::backdrop {
 }
 
 .close-dialog-button {
-  margin-top: calc(var(--margin-medium) / 2);
-  margin-right: calc(var(--margin-medium) / 2);
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
@@ -102,6 +106,9 @@ dialog[open]::backdrop {
   background-color: transparent;
   margin-left: auto;
   border: var(--none-attribute);
+  position: absolute;
+  top: 16px;
+  right: 16px;
 }
 
 .close-dialog-button:hover {
@@ -123,7 +130,6 @@ dialog[open]::backdrop {
 .dialog-main {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  flex: 1;
   height: 66%;
 }
 
@@ -135,8 +141,8 @@ dialog[open]::backdrop {
   margin: 16px auto auto;
   background-color: var(--badge-dialog-background-color);
   border-radius: var(--border-radius-circular);
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 120px;
 }
 
 .badge-image-container svg {
@@ -156,90 +162,16 @@ dialog[open]::backdrop {
   }
 
   .dialog-header {
-    position: relative;
-    height: max(80px, min(43%, calc(100dvh - 486px)));
-    flex-shrink: 0;
     border-top-left-radius: var(--dialog-border-radius);
     border-top-right-radius: var(--dialog-border-radius);
   }
 
-  .close-dialog-button {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    margin: var(--zero);
-  }
-
-  .dialog-header-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--full);
-    transform: translate(-50%, -50%);
-  }
-
-  .logo-header {
-    display: var(--none-attribute);
-  }
-
-  .dialog-main {
-    height: auto;
-    min-height: 0;
-  }
-
   .badge-image-container,
   .edit-badge-image-container {
-    position: absolute;
-    top: max(80px, min(43%, calc(100dvh - 486px)));
-    left: 50%;
-    z-index: 1;
-    margin: var(--zero);
-    transform: translate(-50%, -50%);
-  }
-
-  .contact-form {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  .data-input-area {
-    margin-top: 36px;
-  }
-
-  .add-contact-dialog .btn-container {
-    margin-top: 4px;
-  }
-}
-
-@media (max-width: 950px) and (max-height: 600px) {
-  .dialog-header-content {
-    top: 35%;
-  }
-
-  .badge-image-container,
-  .edit-badge-image-container {
-    width: 60px;
-    height: 60px;
-  }
-}
-
-@media (max-width: 950px) and (max-height: 560px) {
-  .data-input-area {
-    gap: 8px;
-  }
-
-  .btn-container {
-    margin-bottom: 0;
-  }
-}
-
-@media (max-width: 950px) and (max-height: 520px) {
-  .data-input-area {
-    margin-top: 16px;
-  }
-
-  .btn-container {
-    margin-top: 2px;
+    margin: 0;
+    position: fixed;
+    top: 240px;
+    border: 3px solid var(--white-color);
   }
 }
 
@@ -278,11 +210,6 @@ dialog[open]::backdrop {
       transform: translateX(-100%);
     }
   }
-
-  .add-contact-dialog .contact-form,
-  .edit-contact-dialog .contact-form {
-    overflow-y: auto;
-  }
 }
 
 .contact-form {
@@ -290,7 +217,17 @@ dialog[open]::backdrop {
   flex-direction: var(--column-direction);
   align-items: var(--center);
   max-width: var(--none-attribute);
-  flex: 1;
+  padding: 32px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+@media (max-width: 950px) {
+  .contact-form {
+    justify-content: space-around;
+    padding: 0;
+
+  }
 }
 
 .data-input-area {
