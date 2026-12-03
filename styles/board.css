@@ -1,3 +1,7 @@
+body {
+  overflow: hidden;
+}
+
 .board-container {
   display: var(--flex);
   flex-direction: var(--column-direction);

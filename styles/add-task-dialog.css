@@ -46,7 +46,7 @@
     transform: translateX(-50%);
     border-radius: var(--dialog-border-radius);
     flex-direction: column;
-    align-items: stretch;
+    justify-content: flex-start;
     overflow: hidden;
 
     @starting-style {
