@@ -159,13 +159,6 @@
   font-weight: bold;
 }
 
-.column-header .status-btn,
-.column-header .placeholder-done {
-  width: var(--board-add-button-size);
-  height: var(--board-add-button-size);
-  margin-right: var(--gap-small);
-}
-
 .column-header .status-btn {
   padding: var(--zero);
   border: var(--none-attribute);
