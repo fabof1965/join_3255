@@ -238,7 +238,7 @@ dialog[open]::backdrop {
   .contact-form {
     justify-content: var(--center);
     padding: 0;
-    padding-top: 40px;
+    padding-top: 60px;
 
   }
 }
