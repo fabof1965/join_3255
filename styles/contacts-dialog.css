@@ -3,12 +3,12 @@ dialog {
   flex-direction: var(--column-direction);
   justify-content: space-between;
   border: var(--none-attribute);
-  height: 100dvh;
+  min-height: unset;
+  max-height: 100dvh;
   width: var(--full);
   max-width: 500px;
   position: fixed;
   top: var(--zero);
-  bottom: var(--zero);
   box-shadow: var(--none-attribute);
   overflow: hidden;
   transition:
@@ -70,8 +70,7 @@ dialog[open]::backdrop {
   width: var(--full);
   background-color: var(--primary-color);
   align-items: var(--center);
-  height: 33%;
-  max-height: 362px;
+  max-height: 33dvh;
   min-height: 300px;
   position: relative;
 }
@@ -130,7 +129,9 @@ dialog[open]::backdrop {
 .dialog-main {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  height: 66%;
+  height: 66dvh;
+  margin: auto 0;
+  /* overflow-y: auto; */
 }
 
 .badge-image-container,
@@ -138,11 +139,12 @@ dialog[open]::backdrop {
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
-  margin: 16px auto auto;
+  margin: var(--zero) auto auto;
   background-color: var(--badge-dialog-background-color);
   border-radius: var(--border-radius-circular);
   width: 120px;
   height: 120px;
+  flex-shrink: var(--zero);
 }
 
 .badge-image-container svg {
@@ -164,6 +166,10 @@ dialog[open]::backdrop {
   .dialog-header {
     border-top-left-radius: var(--dialog-border-radius);
     border-top-right-radius: var(--dialog-border-radius);
+  }
+
+  .dialog-main {
+    overflow-y: auto;
   }
 
   .badge-image-container,
@@ -224,7 +230,7 @@ dialog[open]::backdrop {
 
 @media (max-width: 950px) {
   .contact-form {
-    justify-content: space-around;
+    justify-content: var(--center);
     padding: 0;
 
   }
@@ -233,10 +239,6 @@ dialog[open]::backdrop {
 .data-input-area {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  align-items: var(--center);
-  flex: 1;
-  justify-content: var(--center);
-  height: var(--full);
   gap: var(--gap-medium);
   width: calc(var(--full) * 0.9);
   max-width: 420px;
@@ -276,6 +278,7 @@ input {
   border-radius: var(--element-design-border-radius);
   color: var(--guest-login-button-text-color);
   font-size: var(--small-font-size);
+  padding: 16px 10px;
   border: var(--guest-login-button-border);
 }
 
