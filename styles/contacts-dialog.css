@@ -302,6 +302,11 @@ input {
   border: var(--none-attribute);
 }
 
+.cancel-btn svg,
+.create-contact-btn svg {
+  flex-shrink: 0;
+}
+
 .cancel-svg {
   fill: var(--menu-color);
   stroke: var(--menu-color);
