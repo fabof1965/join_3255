@@ -3,6 +3,7 @@ dialog {
   flex-direction: var(--column-direction);
   justify-content: space-between;
   border: var(--none-attribute);
+  height: 100dvh;
   min-height: unset;
   max-height: 100dvh;
   width: var(--full);
@@ -129,9 +130,11 @@ dialog[open]::backdrop {
 .dialog-main {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  height: 66dvh;
-  margin: auto 0;
-  /* overflow-y: auto; */
+  flex: 1 1 0;
+  height: auto;
+  margin: 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .badge-image-container,
@@ -159,6 +162,7 @@ dialog[open]::backdrop {
     left: var(--padding-left-right);
     width: auto;
     height: auto;
+    max-height: none;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
   }
@@ -169,14 +173,14 @@ dialog[open]::backdrop {
   }
 
   .dialog-main {
-    overflow-y: auto;
+    margin-top: -60px;
+    padding-top: 60px;
   }
 
   .badge-image-container,
   .edit-badge-image-container {
-    margin: 0;
-    position: fixed;
     top: 240px;
+    position: fixed;
     border: 3px solid var(--white-color);
   }
 }
@@ -224,14 +228,17 @@ dialog[open]::backdrop {
   align-items: var(--center);
   max-width: var(--none-attribute);
   padding: 32px;
-  height: 100%;
-  overflow-y: auto;
+  min-height: 100%;
+  height: auto;
+  flex-shrink: 0;
+  overflow-y: visible;
 }
 
 @media (max-width: 950px) {
   .contact-form {
     justify-content: var(--center);
     padding: 0;
+    padding-top: 40px;
 
   }
 }
