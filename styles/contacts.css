@@ -69,7 +69,7 @@
 }
 
 .seperator {
-  border-bottom: 2px solid var(--contact-seperator-color);
+  border-bottom: 1.5px solid var(--contact-seperator-color);
   width: var(--full);
   align-self: var(--center);
 }
