@@ -36,10 +36,10 @@ input[type="checkbox"]:checked, #checkbox:checked {
   -webkit-appearance: none;
   appearance: none;
   border: var(--none-attribute);
-  background-image: url("../assets/icons/checkbox_checked.svg");
+  background-image: url("./assets/icons/checkbox_checked.svg");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: cover;
   accent-color: var(--primary-color);
   flex-shrink: var(--zero);
   cursor: pointer;
