@@ -190,7 +190,6 @@
 
 #name-detail {
   width: var(--full);
-  /* max-width: 350px; */
   white-space: normal;
   overflow-wrap: anywhere;
   font-size: var(--contact-detail-name-font-size);
