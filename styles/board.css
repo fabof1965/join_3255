@@ -32,7 +32,7 @@ body {
 .board-toolbar-wrapper {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  gap: var(--gap-medium);
+  gap: var(--gap-between-board-and-search-bar);
   z-index: 10;
   background-color: var(--white-color);
   position: sticky;
