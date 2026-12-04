@@ -367,6 +367,7 @@ body {
   align-items: var(--center);
   justify-content: space-between;
   gap: var(--gap-small);
+  height: 22px;
 }
 
 .progress-track {
