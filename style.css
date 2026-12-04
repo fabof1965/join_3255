@@ -57,6 +57,7 @@ input[type="checkbox"]:checked, #checkbox:checked {
 @media (min-width: 1440px) {
   .main-layout {
     margin-left: var(--padding-left-right);
+    width: calc(var(--full) - var(--padding-left-right));
   }
 }
 

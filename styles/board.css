@@ -8,6 +8,7 @@ body {
   gap: var(--gap-medium);
   flex: 1;
   padding: var(--padding);
+  padding-top: 0;
   padding-bottom: 0;
   overflow-y: auto;
   height: calc(100dvh - var(--padding-top-bottom) - var(--header-height) + 32px);
@@ -21,6 +22,8 @@ body {
   .board-container {
     padding: var(--padding);
     margin-top: var(--margin-between-board-and-searchbar-mobile);
+    height: auto; /* neu */ 
+    overflow-y: visible; /* neu */ 
   }
 }
 
