@@ -192,7 +192,7 @@
   width: var(--full);
   /* max-width: 350px; */
   white-space: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   font-size: var(--contact-detail-name-font-size);
   hyphens: auto;
 }
@@ -232,6 +232,8 @@
   display: var(--flex);
   gap: var(--gap-medium);
   flex-direction: var(--column-direction);
+  flex: 1;
+  min-width: 0;
 }
 
 .arrow-btn {
