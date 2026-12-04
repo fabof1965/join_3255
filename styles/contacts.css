@@ -40,11 +40,11 @@
     margin: var(--zero);
   }
 
-  .btn-new-contact > span {
+  .btn-new-contact>span {
     display: var(--none-attribute);
   }
 
-  .btn-new-contact > img {
+  .btn-new-contact>img {
     width: var(--back-btn-image-dimensions);
     height: var(--back-btn-image-dimensions);
   }
@@ -159,6 +159,8 @@
 @media (max-width: 950px) {
   .detailed-contact {
     background-color: var(--white-color);
+    padding: 0;
+    padding-right: var(--padding-left-right);
   }
 }
 
@@ -288,6 +290,7 @@
 }
 
 @media (max-width: 950px) {
+
   .edit,
   .delete {
     display: var(--none-attribute);
@@ -338,8 +341,7 @@
   left: calc(anchor(left));
   padding: var(--padding-small);
   flex-direction: var(--column-direction);
-  border-radius: var(--element-design-border-radius)
-    var(--element-design-border-radius) 0 var(--element-design-border-radius);
+  border-radius: var(--element-design-border-radius) var(--element-design-border-radius) 0 var(--element-design-border-radius);
   border: var(--none-attribute);
   gap: var(--gap-small);
   transition:
