@@ -3,14 +3,15 @@
   height: 100dvh;
   transform: translateX(100%);
   transition: display 300ms allow-discrete,
-              opacity 300ms ease-in-out,
-              overlay 300ms allow-discrete,
-              transform 300ms ease-in-out;
+    opacity 300ms ease-in-out,
+    overlay 300ms allow-discrete,
+    transform 300ms ease-in-out;
   border: var(--none-attribute);
   top: var(--zero);
   right: var(--zero);
   top: var(--zero);
   bottom: var(--zero);
+  max-height: 100dvh;
   left: auto;
   border-radius: var(--dialog-right-edge-border-radius);
   box-shadow: var(--login-box-shadow);
@@ -33,20 +34,20 @@
   .add-task-dialog {
     top: var(--header-height);
     bottom: 64px;
+    left: 50%;
+    right: auto;
     width: calc(100vw - var(--padding-left-right) - var(--padding-left-right));
     height: auto;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
   }
 
-  .add-task-dialog {
-    left: 50%;
-    right: auto;
-  }
-
   .add-task-dialog[open] {
     transform: translateX(-50%);
     border-radius: var(--dialog-border-radius);
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
 
     @starting-style {
       transform: translateX(100%);
@@ -58,17 +59,22 @@
   display: flex;
   flex-direction: column;
   width: var(--full);
+  position: relative;
+  min-height: 0;
 }
 
-#add-task-title{
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: var(--transparent-color);
+  border: var(--none-attribute);
+  cursor: pointer;
+}
+
+#add-task-title {
   width: var(--full);
   font-size: 48px;
-}
-
-.close-icon-container{
-  width: var(--full);
-  display: var(--flex);
-  justify-content: flex-end;
 }
 
 .add-task-header {
@@ -93,20 +99,39 @@
   flex-direction: var(--column-direction);
   align-items: var(--center);
   gap: var(--gap-small);
- overflow: hidden;
+  flex: 1;
+  min-height: var(--zero);
+  overflow-y: auto;
+}
+
+.add-task-dialog .form-content, .add-task-form.edit-task .form-content {
+  flex: 1;
+  min-height: var(--zero);
+  height: auto;
+  overflow-y: auto;
+  justify-content: flex-start;
+  margin-bottom: var(--zero);
 }
 
 .form-buttons {
   margin-left: auto;
   width: var(--full);
+  flex-shrink: var(--zero);
 }
 
 .add-task-form.edit-task .btn-clear {
-    display: var(--none-attribute);
+  display: var(--none-attribute);
 }
 
 .add-task-form.edit-task .form-buttons {
   width: unset;
+}
+
+@media (max-width: 950px) {
+  .add-task-dialog .form-buttons, .add-task-form.edit-task .form-buttons {
+    position: unset;
+    margin: unset;
+  }
 }
 
 .btn-create-task {

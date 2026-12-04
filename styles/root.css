@@ -78,8 +78,21 @@
 
   /*contacts and user badge*/
   --small-user-badge-width: 35px;
+  --task-card-badge-dimensions: 42px;
+  --task-card-badge-font-size: 14px;
+  --assigned-user-badge-dimensions: 40px;
+  --assigned-user-badge-font-size: 16px;
   --small-contact-badge-width: clamp(50px, calc(47.143px + 0.893vw), 60px);
   --large-profile-badge-dimensions: clamp(40px, calc(28.571px + 3.571vw), 80px);
+  --contact-detail-badge-dimensions: 120px;
+  --contact-detail-badge-dimensions-mobile: 80px;
+  --contact-detail-name-font-size: 48px;
+  --contact-detail-name-font-size-mobile: 32px;
+  --contact-detail-badge-font-size: 48px;
+  --contact-detail-badge-font-size-mobile: 32px;
+  --contact-dialog-badge-font-size-mobile: 32px;
+  --contact-dialog-subheading-font-size: clamp(18px, calc(17.143px + 0.268vw), 21px);
+  --contact-dialog-headline-font-size: clamp(40px, calc(37.714px + 0.714vw), 48px);
 
   --logo-position-left: max(0px, calc(((100% - var(--page-max-width) ) / 2) + var(--padding-left-right)));
   --border-radius-circular: 50%;
@@ -137,6 +150,8 @@
   --task-card-dimensions: clamp(250px, calc(235.714px + 4.464vw), 300px);
   --task-card-border-radius: calc(var(--element-design-border-radius) * 2.5);
   --task-overlay-title-font-size: clamp(35px, calc(27.857px + 2.232vw), 60px);
+  --board-column-title-font-size: var(--medium-font-size);
+  --board-add-button-size: 24px;
 
   /*dialog*/
   --dialog-border-radius: 32px;

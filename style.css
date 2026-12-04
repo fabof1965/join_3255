@@ -26,6 +26,21 @@ input:focus {
   border-bottom: 1.5px solid var(--primary-color);
 }
 
+input[type="checkbox"]:checked {
+  -webkit-appearance: none;
+  appearance: none;
+  border: var(--none-attribute);
+  background-image: url("../assets/icons/checkbox_checked.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color);
+  flex-shrink: var(--zero);
+  cursor: pointer;
+}
+
 .main-layout {
   display: var(--flex);
   margin: var(--content-limit-margin);
@@ -61,6 +76,13 @@ form {
 
 button {
   cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: "Open Sans", sans-serif;
 }
 
 .header {

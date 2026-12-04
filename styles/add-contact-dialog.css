@@ -4,11 +4,14 @@ dialog {
   justify-content: space-between;
   border: var(--none-attribute);
   height: 100dvh;
+  min-height: unset;
+  max-height: 100dvh;
   width: var(--full);
   max-width: 500px;
   position: fixed;
   top: var(--zero);
   box-shadow: var(--none-attribute);
+  overflow: hidden;
   transition:
     display 300ms allow-discrete,
     opacity 300ms ease-in-out,
@@ -33,24 +36,6 @@ dialog {
   }
 }
 
-.edit-contact-dialog {
-  border-radius: var(--dialog-left-edge-border-radius);
-  right: auto;
-  left: var(--zero);
-  transform: translateX(-100%);
-  box-shadow: var(--login-box-shadow);
-}
-
-.edit-contact-dialog[open] {
-  display: var(--flex);
-  border-radius: var(--dialog-left-edge-border-radius);
-  transform: translateX(var(--zero));
-
-  @starting-style {
-    transform: translateX(-100%);
-  }
-}
-
 @media (max-width: 950px) {
   .add-contact-dialog, .edit-contact-dialog:open {
     border-radius: var(--dialog-border-radius);
@@ -64,10 +49,13 @@ dialog[open]::backdrop {
 .dialog-header {
   display: var(--flex);
   flex-direction: var(--column-direction);
+  justify-content: var(--center);
   width: var(--full);
   background-color: var(--primary-color);
   align-items: var(--center);
-  height: 33%;
+  max-height: 33dvh;
+  min-height: 300px;
+  position: relative;
 }
 
 .dialog-header-content {
@@ -85,16 +73,14 @@ dialog[open]::backdrop {
 }
 
 .dialog-headline {
-  font-size: var(--large-font-size);
+  font-size: var(--contact-dialog-headline-font-size);
 }
 
 .dialog-subheading {
-  font-size: var(--small-font-size);
+  font-size: var(--contact-dialog-subheading-font-size);
 }
 
 .close-dialog-button {
-  margin-top: calc(var(--margin-medium) / 2);
-  margin-right: calc(var(--margin-medium) / 2);
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
@@ -102,6 +88,9 @@ dialog[open]::backdrop {
   background-color: transparent;
   margin-left: auto;
   border: var(--none-attribute);
+  position: absolute;
+  top: 16px;
+  right: 16px;
 }
 
 .close-dialog-button:hover {
@@ -123,8 +112,11 @@ dialog[open]::backdrop {
 .dialog-main {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  flex: 1;
-  height: 66%;
+  flex: 1 1 0;
+  height: auto;
+  margin: 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .badge-image-container,
@@ -132,11 +124,11 @@ dialog[open]::backdrop {
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
-  margin: 16px auto auto;
   background-color: var(--badge-dialog-background-color);
   border-radius: var(--border-radius-circular);
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 120px;
+  flex-shrink: var(--zero);
 }
 
 .badge-image-container svg {
@@ -151,31 +143,19 @@ dialog[open]::backdrop {
     left: var(--padding-left-right);
     width: auto;
     height: auto;
+    max-height: none;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
   }
 
   .dialog-header {
-    position: relative;
-    height: max(80px, min(43%, calc(100dvh - 486px)));
-    flex-shrink: 0;
     border-top-left-radius: var(--dialog-border-radius);
     border-top-right-radius: var(--dialog-border-radius);
-  }
-
-  .close-dialog-button {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    margin: var(--zero);
-  }
-
-  .dialog-header-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--full);
-    transform: translate(-50%, -50%);
+    flex-shrink: var(--zero);
+    height: clamp(200px, 35dvh, 320px);
+    min-height: unset;
+    max-height: none;
+    z-index: 9999;
   }
 
   .logo-header {
@@ -183,63 +163,20 @@ dialog[open]::backdrop {
   }
 
   .dialog-main {
-    height: auto;
+    position: relative;
+    flex: 1 1 0;
     min-height: 0;
+    margin-top: -60px;
+    padding-top: var(--zero);
+    overflow-y: auto;
   }
 
   .badge-image-container,
   .edit-badge-image-container {
-    position: absolute;
-    top: max(80px, min(43%, calc(100dvh - 486px)));
-    left: 50%;
-    z-index: 1;
-    margin: var(--zero);
-    transform: translate(-50%, -50%);
-  }
-
-  .contact-form {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  .data-input-area {
-    margin-top: 36px;
-  }
-
-  .add-contact-dialog .btn-container {
-    margin-top: 4px;
-  }
-}
-
-@media (max-width: 950px) and (max-height: 600px) {
-  .dialog-header-content {
-    top: 35%;
-  }
-
-  .badge-image-container,
-  .edit-badge-image-container {
-    width: 60px;
-    height: 60px;
-  }
-}
-
-@media (max-width: 950px) and (max-height: 560px) {
-  .data-input-area {
-    gap: 8px;
-  }
-
-  .btn-container {
-    margin-bottom: 0;
-  }
-}
-
-@media (max-width: 950px) and (max-height: 520px) {
-  .data-input-area {
-    margin-top: 16px;
-  }
-
-  .btn-container {
-    margin-top: 2px;
+    border: 3px solid var(--white-color);
+    position: sticky;
+    top: var(--zero);
+    z-index: 10000;
   }
 }
 
@@ -258,17 +195,17 @@ dialog[open]::backdrop {
     right: auto;
   }
 
-  .edit-contact-dialog {
-    right: 50%;
-    left: auto;
-  }
-
   .add-contact-dialog[open] {
     transform: translateX(-50%);
 
     @starting-style {
       transform: translateX(100%);
     }
+  }
+
+  .edit-contact-dialog {
+    right: 50%;
+    left: auto;
   }
 
   .edit-contact-dialog[open] {
@@ -278,11 +215,6 @@ dialog[open]::backdrop {
       transform: translateX(-100%);
     }
   }
-
-  .add-contact-dialog .contact-form,
-  .edit-contact-dialog .contact-form {
-    overflow-y: auto;
-  }
 }
 
 .contact-form {
@@ -290,16 +222,35 @@ dialog[open]::backdrop {
   flex-direction: var(--column-direction);
   align-items: var(--center);
   max-width: var(--none-attribute);
-  flex: 1;
+  padding: 32px;
+  min-height: 100%;
+  height: auto;
+  flex-shrink: 0;
+  overflow-y: visible;
+  justify-content: flex-start;
+  gap: var(--margin-medium);
+  padding: 35px;
+}
+
+.contact-form .btn-container {
+  margin: var(--zero);
+}
+
+@media (max-width: 950px) {
+  .contact-form {
+    justify-content: flex-start;
+    padding: var(--zero) 16px;
+  }
+
+  .contact-form .btn-container {
+    margin: 0;
+    margin-bottom: 32px;
+  }
 }
 
 .data-input-area {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  align-items: var(--center);
-  flex: 1;
-  justify-content: var(--center);
-  height: var(--full);
   gap: var(--gap-medium);
   width: calc(var(--full) * 0.9);
   max-width: 420px;
@@ -331,7 +282,9 @@ input {
 }
 
 .cancel-btn,
-.create-contact-btn {
+.create-contact-btn,
+.delete-contact-btn,
+.save-edited-contact-btn {
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
@@ -339,38 +292,25 @@ input {
   border-radius: var(--element-design-border-radius);
   color: var(--guest-login-button-text-color);
   font-size: var(--small-font-size);
+  padding: calc(var(--padding-small) + 2px) var(--padding-small);
   border: var(--guest-login-button-border);
+
+}
+
+.cancel-btn,
+.delete-contact-btn {
+  min-width: 104px;
+}
+
+.create-contact-btn,
+.save-edited-contact-btn {
+  min-width: 130px;
+  gap: 24px;
 }
 
 @media (max-width: 950px) {
   .cancel-btn {
     display: var(--none-attribute);
-  }
-}
-
-.trash-btn {
-  display: var(--none-attribute);
-}
-
-@media (max-width: 500px) {
-  .cancel-btn {
-    display: var(--none-attribute);
-  }
-
-  .trash-btn {
-    display: var(--flex);
-    justify-content: var(--center);
-    align-items: var(--center);
-    gap: var(--gap-small);
-    border-radius: var(--element-design-border-radius);
-    color: var(--guest-login-button-text-color);
-    font-size: var(--small-font-size);
-    border: var(--guest-login-button-border);
-  }
-
-  .trash-btn:hover {
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
   }
 }
 
@@ -380,9 +320,25 @@ input {
   border: var(--none-attribute);
 }
 
+.cancel-btn svg,
+.create-contact-btn svg {
+  flex-shrink: 0;
+}
+
 .cancel-svg {
   fill: var(--menu-color);
   stroke: var(--menu-color);
+}
+
+.delete-contact-btn {
+  background-color: var(--white-color);
+  padding: calc(var(--padding-small) + 2px) var(--padding-small);
+}
+
+.delete-contact-btn:hover,
+.delete-contact-btn:focus-visible {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
 }
 
 .cancel-btn:hover,

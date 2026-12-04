@@ -214,11 +214,9 @@ function getAddTaskDialogContentTemplate() {
   return `
       <section class="add-task-dialog-content" aria-labelledby="add-task-title">
         <header class="add-task-header">
-        <div class="close-icon-container">
           <button class="close-btn" type="button" aria-label="Close add task">
             <img class="close-icon" src="../assets/icons/close-task-overlay.svg" alt="close add-task-dialog" />
           </button>
-        </div>
           <h2 id="add-task-title">Add Task</h2>
 
         </header>

@@ -149,7 +149,7 @@ function getContactInformationTemplate(indexContact) {
  */
 function getEditBadgeTemplate(initials) {
   return `
-      <span id="badge-text" class="profile-badge-text" style="font-size: var(--large-font-size)">${initials}</span>
+      <span id="badge-text" class="profile-badge-text">${initials}</span>
   `;
 }
 

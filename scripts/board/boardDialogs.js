@@ -156,7 +156,7 @@ function fillFormElementsWithTaskData(task) {
   formElements.selectedPriorityButton.classList.add("selected");
   formElements.categorySelectElement.value = task.category;
   document.getElementById("add-task-title").textContent = "Edit task";
-  document.getElementById("btn-create-task").textContent = "Ok";
+  document.querySelector("#btn-create-task span").textContent = "Ok";
 }
 
 /**

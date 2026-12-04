@@ -5,6 +5,9 @@
   justify-content: space-between;
   width: var(--full);
   max-width: unset;
+  height: calc(100dvh - var(--header-height));
+  overflow: hidden;
+  flex: 1;
 }
 
 @media (max-width: 1000px) {
@@ -22,7 +25,8 @@
   padding: var(--padding);
   justify-content: space-between;
   gap: var(--gap-medium);
-  height: calc(100dvh - var(--header-height));
+  max-height: 923px;
+  height: 100%;
   overflow-y: auto;
   max-width: var(--form-max-width);
 }
@@ -31,6 +35,15 @@
   .form-content {
     max-width: unset;
     overflow-y: auto;
+  }
+}
+
+@media (max-width: 950px) {
+  .form-content {
+    height: auto;
+    overflow-y: visible;
+    gap: 8px;
+    margin-bottom: 60px;
   }
 }
 
@@ -80,12 +93,22 @@ textarea:focus-visible,
   align-items: var(--center);
   margin-top: auto;
   gap: var(--gap-between-buttons);
-  padding: 0 var(--padding-left-right) var(--padding-left-right) var(--zero);
+  padding: 0 var(--padding-left-right) var(--padding-left-right) var(--padding-left-right);
 }
 
 @media (max-width: 1000px) {
   .form-buttons {
     margin-top: 32px;
+  }
+}
+
+@media (max-width: 950px) {
+  .form-buttons {
+    background-color: var(--white-color);
+    margin: 16px 0;
+    position: fixed;
+    bottom: 10dvh;
+    width: var(--full);
   }
 }
 
@@ -465,15 +488,9 @@ textarea:focus-visible,
 }
 
 .selected-contact-badge {
-  flex: 0 0 var(--small-user-badge-width);
-}
-
-input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  flex-shrink: var(--zero);
-  margin: var(--zero);
-  padding: var(--zero);
-  accent-color: var(--primary-color);
-  cursor: pointer;
+  flex: 0 0 var(--assigned-user-badge-dimensions);
+  width: var(--assigned-user-badge-dimensions);
+  height: var(--assigned-user-badge-dimensions);
+  font-size: var(--assigned-user-badge-font-size);
+  box-sizing: border-box;
 }
