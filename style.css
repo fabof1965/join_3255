@@ -26,13 +26,13 @@ input:focus {
   border-bottom: 1.5px solid var(--primary-color);
 }
 
-input[type="checkbox"] {
+input[type="checkbox"], #checkbox {
   width: 18px;
   height: 18px;
   cursor: pointer;
 }
 
-input[type="checkbox"]:checked {
+input[type="checkbox"]:checked, #checkbox:checked {
   -webkit-appearance: none;
   appearance: none;
   border: var(--none-attribute);
