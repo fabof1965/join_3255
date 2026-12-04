@@ -88,7 +88,7 @@ function getUserInitials(assignedUsers, maxShownUsers) {
  * @returns {string} Progress HTML.
  */
 function getSubtaskDataProgressHtml(subtasks, id) {
-  if (!subtasks || subtasks.length === 0) return "";
+  if (!subtasks || subtasks.length === 0) return `<div class="subtask-progress"></div>`;
   const totalSubtasks = subtasks.length;
   const completedSubtasks = countCompletedSubtasks(subtasks);
   let progress = (completedSubtasks / totalSubtasks) * 100;
@@ -275,9 +275,9 @@ function createAllTaskArrayFromData(allTaskData) {
 }
 
 /**
- * @description Loads the data of all tasks from firebase. 
+ * @description Loads the data of all tasks from firebase.
  * The task data is being converted to an array called 'taskDataArray'.
- * The data from 'taskDataArray' is being pushed to allTasks array. 
+ * The data from 'taskDataArray' is being pushed to allTasks array.
  * @returns {Promise<void>}
  */
 async function loadTasks() {
@@ -291,7 +291,7 @@ async function loadTasks() {
 }
 
 /**
- * @description Generates the HTML options for the task card dropdown menu, 
+ * @description Generates the HTML options for the task card dropdown menu,
  * excluding the current active status of the task.
  * @param {string|number} taskId - The unique identifier of the task.
  * @param {string} currentStatus - The current status key to filter out from options.

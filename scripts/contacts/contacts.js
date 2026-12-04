@@ -147,18 +147,6 @@ function toggleContactDetail(indexContact, contactCard) {
 }
 
 /**
- * @description Opens a contact card when activated with the keyboard.
- * @param {KeyboardEvent} event - The keyboard event.
- * @param {number} indexContact - The contact index.
- * @param {HTMLElement} contactCard - The activated contact card.
- */
-function handleContactCardKeydown(event, indexContact, contactCard) {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    toggleContactDetail(indexContact, contactCard);
-}
-
-/**
  * @description Highlights the selected contact card and displays its contact information.
  * @param {number} indexContact - Index of the contact in allContacts.
  * @param {HTMLElement} contactCard - The clicked contact card element.

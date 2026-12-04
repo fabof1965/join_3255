@@ -35,7 +35,7 @@
   --sidebar-box-shadow: 1px 0 0 rgba(0, 0, 0, 0.1);
   --button-box-shadow: 0 10px 12px rgba(0, 0, 0, 0.25);
   --form-border-radius: 30px;
-  --element-design-border-radius: 8px;
+  --element-design-border-radius: 10px;
 
   /*minimal page height*/
   --min-page-height: 100dvh;
@@ -53,6 +53,9 @@
 
   /*margin*/
   --margin-medium: clamp(24px, calc(21.714px + 0.714vw), 32px);
+  --margin-between-board-and-searchbar-mobile: clamp(32px, calc(27.429px + 1.429vw), 48px);
+  --mobile-nav-height: 104px;
+  --margin-top-board-toolbar: clamp(32px, calc(27.429px + 1.429vw), 48px);
 
   /*width and max-width*/
   --logo-width: clamp(70px, calc(47.143px + 7.143vw), 150px);
@@ -66,6 +69,7 @@
   --large-font-size: clamp(24px, calc(21.714px + 0.714vw), 32px);
   --medium-font-size: clamp(20px, calc(18.857px + 0.357vw), 24px);
   --small-font-size: clamp(16px, calc(15.429px + 0.179vw), 18px);
+  --button-font-size: 24px;
 
   /*gap*/
   --gap-small: clamp(4px, calc(2.857px + 0.357vw), 8px);
@@ -84,7 +88,7 @@
   --assigned-user-badge-dimensions: 40px;
   --assigned-user-badge-font-size: 16px;
   --small-contact-badge-width: clamp(50px, calc(47.143px + 0.893vw), 60px);
-  --large-profile-badge-dimensions: clamp(40px, calc(28.571px + 3.571vw), 80px);
+  --large-profile-badge-dimensions: clamp(100px, calc(94.286px + 1.786vw), 120px);
   --contact-detail-badge-dimensions: 120px;
   --contact-detail-badge-dimensions-mobile: 80px;
   --contact-detail-name-font-size: 48px;
@@ -94,6 +98,8 @@
   --contact-dialog-badge-font-size-mobile: 32px;
   --contact-dialog-subheading-font-size: clamp(18px, calc(17.143px + 0.268vw), 21px);
   --contact-dialog-headline-font-size: clamp(40px, calc(37.714px + 0.714vw), 48px);
+  --gap-detail-header: clamp(20px, calc(10.286px + 3.036vw), 54px);
+  --contacts-section-box-shadow: 4px 0 6px 0 rgba(0, 0, 0, 0.08);
 
   --logo-position-left: max(0px, calc(((100% - var(--page-max-width) ) / 2) + var(--padding-left-right)));
   --border-radius-circular: 50%;
@@ -157,8 +163,8 @@
 
   /*dialog*/
   --dialog-border-radius: 32px;
-  --dialog-right-edge-border-radius: var(--dialog-border-radius) var(--zero) var(--zero) var(--dialog-border-radius);
-  --dialog-left-edge-border-radius: var(--zero) var(--dialog-border-radius) var(--dialog-border-radius) var(--zero);
+  --add-contact-dialog-border-radius: var(--dialog-border-radius) var(--zero) var(--dialog-border-radius) var(--dialog-border-radius);
+  --edit-contact-dialog-border-radius: var(--zero) var(--dialog-border-radius) var(--dialog-border-radius) var(--dialog-border-radius);
 
   /*summary*/
   --summary-card-border-radius: calc(var(--element-design-border-radius) * 2);
@@ -187,7 +193,7 @@
   --priority-button-padding: clamp(8px, calc(5.714px + 0.714vw), 16px)
     clamp(4px, calc(2.857px + 0.357vw), 8px);
   --task-icon-dimensions: clamp(60px, calc(55.429px + 1.429vw), 76px);
-  --slide-in: translateX(0);
+  --slide-in: translateX(16px);
 
   /*contacts*/
   --user-badge-border: 2px solid var(--white-color);

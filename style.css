@@ -57,6 +57,7 @@ input[type="checkbox"]:checked, #checkbox:checked {
 @media (min-width: 1440px) {
   .main-layout {
     margin-left: var(--padding-left-right);
+    width: calc(var(--full) - var(--padding-left-right));
   }
 }
 
@@ -103,7 +104,7 @@ textarea {
   border-radius: var(--element-design-border-radius);
   background: var(--none-attribute);
   text-wrap: var(--no-text-wrap);
-  font-size: var(--medium-font-size);
+  font-size: var(--button-font-size);
   transition: var(--element-transition);
 }
 

@@ -54,7 +54,6 @@
   background-color: var(--primary-color);
   color: white;
   border-radius: var(--element-design-border-radius);
-  font-size: var(--login-form-button-font-size);
   font-family: "Open Sans", sans-serif;
 }
 
@@ -82,8 +81,7 @@
   width: calc(var(--full) * 0.5);
   border-radius: var(--form-border-radius);
   opacity: var(--zero);
-  animation: fade-in var(--fade-in-duration) ease-in var(--fade-in-delay)
-    forwards;
+  animation: fade-in var(--fade-in-duration) ease-in var(--fade-in-delay) forwards;
   box-shadow: var(--login-box-shadow);
   color: var(--black-color);
   gap: var(--gap-small);
@@ -213,7 +211,7 @@
   margin-top: 16px;
 }
 
-#checkbox-container > div {
+#checkbox-container>div {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -236,26 +234,29 @@
 
 #sign-up-btn {
   padding: var(--button-padding);
-  width: calc(var(--full) * 0.5);
+
 }
 
 @media (max-width: 950px) {
   .submit-btn-container {
     flex-direction: var(--column-direction);
-    width: calc(var(--full) * 0.7);
-    /* align-items: var(--center); */
+    width: calc(var(--full) * 0.8);
   }
 
   .auth-heading::after {
     justify-self: center;
     width: calc(var(--full) * 0.6);
   }
+
+  #sign-up-btn {
+    width: calc(var(--full) * 0.5);
+  }
 }
 
 .guest-login-btn {
   color: var(--guest-login-button-text-color);
   border: var(--guest-login-button-border);
-  font-size: var(--login-form-button-font-size);
+  font-size: var(--button-font-size);
   white-space: nowrap;
 }
 

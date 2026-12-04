@@ -1,5 +1,5 @@
 .edit-contact-dialog {
-  border-radius: var(--dialog-left-edge-border-radius);
+  border-radius: var(--edit-contact-dialog-border-radius);
   right: auto;
   left: var(--zero);
   transform: translateX(-100%);
@@ -8,7 +8,7 @@
 
 .edit-contact-dialog[open] {
   display: var(--flex);
-  border-radius: var(--dialog-left-edge-border-radius);
+  border-radius: var(--edit-contact-dialog-border-radius);
   transform: translateX(var(--zero));
 
   @starting-style {

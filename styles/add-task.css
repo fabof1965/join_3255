@@ -38,12 +38,22 @@
   }
 }
 
+@media (min-width: 951px) {
+  .main-layout > .add-task-form .form-content {
+    padding-top: var(--margin-top-board-toolbar);
+  }
+}
+
 @media (max-width: 950px) {
+  .main-layout > .add-task-form {
+    margin-top: var(--margin-between-board-and-searchbar-mobile);
+  }
+
   .form-content {
     height: auto;
     overflow-y: visible;
-    gap: 8px;
-    margin-bottom: 60px;
+    gap: 16px;
+    margin-bottom: 100px;
   }
 }
 
@@ -105,9 +115,11 @@ textarea:focus-visible,
 @media (max-width: 950px) {
   .form-buttons {
     background-color: var(--white-color);
-    margin: 16px 0;
+    margin: var(--zero);
+    padding-top: 16px;
+    padding-bottom: calc(var(--mobile-nav-height) + 16px);
     position: fixed;
-    bottom: 10dvh;
+    bottom: var(--zero);
     width: var(--full);
   }
 }
@@ -118,7 +130,7 @@ textarea:focus-visible,
   align-self: stretch;
   gap: var(--gap-small);
   align-items: var(--center);
-  font-size: var(--login-form-button-font-size);
+  font-size: var(--button-font-size);
 }
 
 .btn-svg-color {

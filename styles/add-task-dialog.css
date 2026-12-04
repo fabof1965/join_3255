@@ -13,13 +13,13 @@
   bottom: var(--zero);
   max-height: 920px;
   left: auto;
-  border-radius: var(--dialog-right-edge-border-radius);
+  border-radius: var(--add-contact-dialog-border-radius);
   box-shadow: var(--login-box-shadow);
 }
 
 .add-task-dialog[open] {
   display: var(--flex);
-  border-radius: var(--dialog-right-edge-border-radius);
+  border-radius: var(--add-contact-dialog-border-radius);
   border: var(--none-attribute);
   box-shadow: var(--login-box-shadow);
   transform: translateX(var(--zero));

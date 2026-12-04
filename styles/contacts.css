@@ -3,7 +3,7 @@
   flex-direction: var(--column-direction);
   gap: var(--gap-medium);
   padding: var(--padding-top-bottom) var(--zero) var(--zero) var(--zero);
-  box-shadow: var(--sidebar-box-shadow);
+  box-shadow: var(--contacts-section-box-shadow);
   position: relative;
   width: var(--full);
   height: calc(100dvh - var(--header-height));
@@ -184,6 +184,7 @@
   align-items: flex-start;
   justify-content: var(--center);
   width: var(--full);
+  margin-top: calc(var(--header-height) / 2);
 }
 
 .detail-header .profile-badge-large {
@@ -195,10 +196,12 @@
 
 #name-detail {
   width: var(--full);
+  max-width: var(--full);
+  min-width: var(--zero);
   white-space: normal;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
   font-size: var(--contact-detail-name-font-size);
-  hyphens: auto;
 }
 
 @media (max-width: 950px) {
@@ -219,7 +222,7 @@
 
 .header-content-1 {
   display: var(--flex);
-  gap: var(--gap-large);
+  gap: var(--gap-detail-header);
   align-items: var(--center);
 }
 
@@ -268,6 +271,7 @@
   display: var(--flex);
   gap: var(--gap-large);
   align-items: var(--center);
+  flex-wrap: wrap;
 }
 
 .edit,
