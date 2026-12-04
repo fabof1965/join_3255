@@ -94,6 +94,7 @@
   --contact-dialog-badge-font-size-mobile: 32px;
   --contact-dialog-subheading-font-size: clamp(18px, calc(17.143px + 0.268vw), 21px);
   --contact-dialog-headline-font-size: clamp(40px, calc(37.714px + 0.714vw), 48px);
+  --gap-detail-header: clamp(20px, calc(10.286px + 3.036vw), 54px);
 
   --logo-position-left: max(0px, calc(((100% - var(--page-max-width) ) / 2) + var(--padding-left-right)));
   --border-radius-circular: 50%;

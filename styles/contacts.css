@@ -220,7 +220,7 @@
 
 .header-content-1 {
   display: var(--flex);
-  gap: 54px;
+  gap: var(--gap-detail-header);
   align-items: var(--center);
 }
 
