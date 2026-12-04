@@ -23,8 +23,8 @@ body {
   .board-container {
     padding: var(--padding);
     margin-top: var(--margin-between-board-and-searchbar-mobile);
-    height: auto; /* neu */ 
-    overflow-y: visible; /* neu */ 
+    height: auto; /* neu */
+    overflow-y: visible; /* neu */
   }
 }
 
@@ -74,6 +74,7 @@ body {
   border: 1px solid var(--search-bar-outline-color);
   align-items: var(--center);
   padding: var(--board-search-padding);
+  height: 48px;
 }
 
 .board-search input {
@@ -111,6 +112,9 @@ body {
   font-size: var(--add-task-button-font-size);
   padding: var(--add-task-button-padding);
   text-wrap: var(--no-text-wrap);
+  align-items: center;
+  gap: 10px;
+  height: 48px;
 }
 
 @media(max-width: 650px) {
