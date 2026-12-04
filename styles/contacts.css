@@ -154,7 +154,12 @@
   position: absolute;
   inset: var(--zero);
   height: calc(100dvh - var(--header-height));
-  background-color: var(--white-color);
+}
+
+@media (max-width: 950px) {
+  .detailed-contact {
+    background-color: var(--white-color);
+  }
 }
 
 .animation-right {
