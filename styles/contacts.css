@@ -196,10 +196,12 @@
 
 #name-detail {
   width: var(--full);
+  max-width: var(--full);
+  min-width: var(--zero);
   white-space: normal;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
   font-size: var(--contact-detail-name-font-size);
-  hyphens: auto;
 }
 
 @media (max-width: 950px) {
