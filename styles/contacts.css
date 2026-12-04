@@ -191,12 +191,25 @@
   width: var(--full);
 }
 
+.detail-header .profile-badge-large {
+  width: var(--contact-detail-badge-dimensions);
+  height: var(--contact-detail-badge-dimensions);
+  flex-shrink: var(--zero);
+  font-size: var(--contact-detail-badge-font-size);
+}
+
 #name-detail {
   width: var(--full);
-  max-width: 350px;
+  /* max-width: 350px; */
   white-space: normal;
   overflow-wrap: normal;
   hyphens: auto;
+}
+
+@media (min-width: 951px) {
+  #name-detail {
+    font-size: var(--contact-detail-name-font-size);
+  }
 }
 
 @media (max-width: 950px) {
@@ -207,6 +220,16 @@
 
   .detail-header {
     flex-direction: column-reverse;
+  }
+
+  #name-detail {
+    font-size: var(--contact-detail-name-font-size-mobile);
+  }
+
+  .detail-header .profile-badge-large {
+    width: var(--contact-detail-badge-dimensions-mobile);
+    height: var(--contact-detail-badge-dimensions-mobile);
+    font-size: var(--contact-detail-badge-font-size-mobile);
   }
 }
 

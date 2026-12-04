@@ -80,6 +80,13 @@
   --small-user-badge-width: 35px;
   --small-contact-badge-width: clamp(50px, calc(47.143px + 0.893vw), 60px);
   --large-profile-badge-dimensions: clamp(40px, calc(28.571px + 3.571vw), 80px);
+  --contact-detail-badge-dimensions: 120px;
+  --contact-detail-badge-dimensions-mobile: 80px;
+  --contact-detail-name-font-size: 48px;
+  --contact-detail-name-font-size-mobile: 32px;
+  --contact-detail-badge-font-size: 48px;
+  --contact-detail-badge-font-size-mobile: 32px;
+  --contact-dialog-badge-font-size-mobile: 32px;
 
   --logo-position-left: max(0px, calc(((100% - var(--page-max-width) ) / 2) + var(--padding-left-right)));
   --border-radius-circular: 50%;

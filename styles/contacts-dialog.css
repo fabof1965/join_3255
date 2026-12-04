@@ -153,6 +153,16 @@ dialog[open]::backdrop {
   width: 60%;
 }
 
+.edit-badge-image-container .profile-badge-text {
+  font-size: var(--large-font-size);
+}
+
+@media (max-width: 950px) {
+  .edit-badge-image-container .profile-badge-text {
+    font-size: var(--contact-dialog-badge-font-size-mobile);
+  }
+}
+
 @media (max-width: 950px) {
   .add-contact-dialog, .edit-contact-dialog {
     top: var(--header-height);
@@ -164,22 +174,33 @@ dialog[open]::backdrop {
     max-height: none;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
+    overflow-y: auto;
   }
 
   .dialog-header {
     border-top-left-radius: var(--dialog-border-radius);
     border-top-right-radius: var(--dialog-border-radius);
+    flex-shrink: var(--zero);
+    height: clamp(200px, 35dvh, 320px);
+    min-height: unset;
+    max-height: none;
+    padding-bottom: 60px;
+  }
+
+  .logo-header {
+    display: var(--none-attribute);
   }
 
   .dialog-main {
+    position: relative;
+    flex: 1 0 auto;
     margin-top: -60px;
-    padding-top: 60px;
+    padding-top: var(--zero);
+    overflow: visible;
   }
 
   .badge-image-container,
   .edit-badge-image-container {
-    top: 240px;
-    position: fixed;
     border: 3px solid var(--white-color);
   }
 }
@@ -235,10 +256,13 @@ dialog[open]::backdrop {
 
 @media (max-width: 950px) {
   .contact-form {
-    justify-content: var(--center);
-    padding: 0;
-    padding-top: 60px;
+    justify-content: flex-start;
+    gap: 32px;
+    padding: var(--zero) 16px 32px;
+  }
 
+  .contact-form .btn-container {
+    margin: var(--zero);
   }
 }
 
@@ -324,8 +348,14 @@ input {
 
 /* add & edit contact dialog – desktop layout */
 @media (min-width: 951px) {
+  .contact-form {
+    justify-content: flex-start;
+    gap: var(--margin-medium);
+    padding: calc(var(--margin-medium) * 2) 32px var(--margin-medium);
+  }
+
   .contact-form .btn-container {
-    margin-top: 32px;
+    margin: var(--zero);
   }
 
   #contact-form .cancel-btn,

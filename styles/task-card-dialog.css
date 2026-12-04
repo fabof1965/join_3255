@@ -194,7 +194,11 @@
   padding-left: 16px;
 }
 
-.task-card-dialog label, .subtask-checkbox {
+.subtask-checkbox {
+  cursor: pointer;
+}
+
+#taskCategorySelect{
   cursor: pointer;
 }
 
