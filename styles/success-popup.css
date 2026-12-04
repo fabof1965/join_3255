@@ -15,17 +15,17 @@ dialog.success-popup[open] {
   min-height: var(--zero);
   max-height: calc(100dvh - 32px);
   max-width: calc(100vw - 32px);
-  padding: 30px;
+  padding: 25px;
   border: var(--none-attribute);
-  border-radius: 16px;
+  border-radius: 20px;
 
-  background-color: var(--active-menu-color, #4589ff);
-  color: #ffffff;
+  background-color: var(--primary-color);
+  color: var(--white-color);
 
   font-family: "Open Sans", sans-serif;
   text-align: var(--center);
 
-  box-shadow: var(--none-attribute);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
   transform: var(--none-attribute);
   transition: var(--none-attribute);
   animation: success-slide-in-from-bottom 300ms ease-out;
@@ -35,11 +35,11 @@ dialog.success-popup > h2 {
   margin: var(--zero);
   padding: var(--zero);
 
-  color: #ffffff;
+  color: var(--white-color);
   font-family: inherit;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--medium-font-size);
+  font-weight: 400;
+  line-height: 1.2;
 
   white-space: normal;
   overflow-wrap: anywhere;
