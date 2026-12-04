@@ -71,6 +71,7 @@
   --gap-small: clamp(4px, calc(2.857px + 0.357vw), 8px);
   --gap-medium: clamp(8px, calc(5.714px + 0.714vw), 16px);
   --gap-large: clamp(16px, calc(11.429px + 1.429vw), 32px);
+  --gap-between-board-and-search-bar: clamp(24px, calc(17.143px + 2.143vw), 48px);
   --gap-between-buttons: var(--gap-large);
 
   /*back and close image dimensions*/
@@ -147,6 +148,7 @@
   --search-button-image-dimensions: clamp(24px, calc(21.714px + 0.714vw), 32px);
   --search-bar-font-size: var(--small-font-size);
   --add-task-button-padding: var(--board-search-padding);
+  --add-task-button-font-size: var(--medium-font-size);
   --task-card-dimensions: clamp(250px, calc(235.714px + 4.464vw), 300px);
   --task-card-border-radius: calc(var(--element-design-border-radius) * 2.5);
   --task-overlay-title-font-size: clamp(35px, calc(27.857px + 2.232vw), 60px);

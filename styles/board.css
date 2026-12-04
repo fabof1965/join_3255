@@ -32,7 +32,7 @@ body {
 .board-toolbar-wrapper {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  gap: var(--gap-medium);
+  gap: var(--gap-between-board-and-search-bar);
   z-index: 10;
   background-color: var(--white-color);
   position: sticky;
@@ -97,7 +97,7 @@ body {
   color: var(--white-color);
   border-radius: var(--element-design-border-radius);
   border: var(--none-attribute);
-  font-size: var(--search-button-image-dimensions);
+  font-size: var(--add-task-button-font-size);
   padding: var(--add-task-button-padding);
   text-wrap: var(--no-text-wrap);
 }
