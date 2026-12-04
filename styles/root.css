@@ -54,6 +54,7 @@
   /*margin*/
   --margin-medium: clamp(24px, calc(21.714px + 0.714vw), 32px);
   --margin-between-board-and-searchbar-mobile: clamp(32px, calc(27.429px + 1.429vw), 48px);
+  --mobile-nav-height: 104px;
   --margin-top-board-toolbar: clamp(32px, calc(27.429px + 1.429vw), 48px);
 
   /*width and max-width*/
