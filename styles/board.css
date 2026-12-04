@@ -270,7 +270,7 @@
 .task-card {
   position: relative;
   width: var(--full);
-  padding: var(--padding-small);
+  padding: 10px;
   display: var(--flex);
   flex-direction: var(--column-direction);
   gap: var(--gap-small);
