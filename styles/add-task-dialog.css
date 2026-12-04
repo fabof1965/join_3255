@@ -132,6 +132,10 @@
     position: unset;
     margin: unset;
   }
+
+  .add-task-form.edit-task .form-buttons {
+    margin-left: auto;
+  }
 }
 
 .btn-create-task {
