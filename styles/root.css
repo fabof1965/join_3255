@@ -69,6 +69,7 @@
   --large-font-size: clamp(24px, calc(21.714px + 0.714vw), 32px);
   --medium-font-size: clamp(20px, calc(18.857px + 0.357vw), 24px);
   --small-font-size: clamp(16px, calc(15.429px + 0.179vw), 18px);
+  --button-font-size: 24px;
 
   /*gap*/
   --gap-small: clamp(4px, calc(2.857px + 0.357vw), 8px);
@@ -162,8 +163,8 @@
 
   /*dialog*/
   --dialog-border-radius: 32px;
-  --dialog-right-edge-border-radius: var(--dialog-border-radius) var(--zero) var(--zero) var(--dialog-border-radius);
-  --dialog-left-edge-border-radius: var(--zero) var(--dialog-border-radius) var(--dialog-border-radius) var(--zero);
+  --add-contact-dialog-border-radius: var(--dialog-border-radius) var(--zero) var(--dialog-border-radius) var(--dialog-border-radius);
+  --edit-contact-dialog-border-radius: var(--zero) var(--dialog-border-radius) var(--dialog-border-radius) var(--dialog-border-radius);
 
   /*summary*/
   --summary-card-border-radius: calc(var(--element-design-border-radius) * 2);

@@ -130,7 +130,7 @@ textarea:focus-visible,
   align-self: stretch;
   gap: var(--gap-small);
   align-items: var(--center);
-  font-size: var(--login-form-button-font-size);
+  font-size: var(--button-font-size);
 }
 
 .btn-svg-color {

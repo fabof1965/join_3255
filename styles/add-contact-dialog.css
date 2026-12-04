@@ -21,7 +21,7 @@ dialog {
 
 .add-contact-dialog {
   transform: translateX(100%);
-  border-radius: var(--dialog-right-edge-border-radius);
+  border-radius: var(--add-contact-dialog-border-radius);
   right: var(--zero);
   left: auto;
   box-shadow: var(--login-box-shadow);
@@ -291,7 +291,7 @@ input {
   gap: var(--gap-small);
   border-radius: var(--element-design-border-radius);
   color: var(--guest-login-button-text-color);
-  font-size: var(--small-font-size);
+  font-size: var(--button-font-size);
   padding: calc(var(--padding-small) + 2px) var(--padding-small);
   border: var(--guest-login-button-border);
 
@@ -305,7 +305,7 @@ input {
 .create-contact-btn,
 .save-edited-contact-btn {
   min-width: 130px;
-  gap: 24px;
+  /* gap: 24px; */
 }
 
 @media (max-width: 950px) {
