@@ -184,6 +184,7 @@
   align-items: flex-start;
   justify-content: var(--center);
   width: var(--full);
+  margin-top: calc(var(--header-height) / 2);
 }
 
 .detail-header .profile-badge-large {
@@ -219,7 +220,7 @@
 
 .header-content-1 {
   display: var(--flex);
-  gap: var(--gap-large);
+  gap: 54px;
   align-items: var(--center);
 }
 

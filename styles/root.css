@@ -83,7 +83,7 @@
   --assigned-user-badge-dimensions: 40px;
   --assigned-user-badge-font-size: 16px;
   --small-contact-badge-width: clamp(50px, calc(47.143px + 0.893vw), 60px);
-  --large-profile-badge-dimensions: clamp(40px, calc(28.571px + 3.571vw), 80px);
+  --large-profile-badge-dimensions: clamp(100px, calc(94.286px + 1.786vw), 120px);
   --contact-detail-badge-dimensions: 120px;
   --contact-detail-badge-dimensions-mobile: 80px;
   --contact-detail-name-font-size: 48px;
