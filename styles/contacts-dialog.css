@@ -252,6 +252,13 @@ dialog[open]::backdrop {
   height: auto;
   flex-shrink: 0;
   overflow-y: visible;
+  justify-content: flex-start;
+  gap: var(--margin-medium);
+  padding: calc(var(--margin-medium) * 2) 32px var(--margin-medium);
+}
+
+.contact-form .btn-container {
+  margin: var(--zero);
 }
 
 @media (max-width: 950px) {
@@ -259,10 +266,6 @@ dialog[open]::backdrop {
     justify-content: flex-start;
     gap: 32px;
     padding: var(--zero) 16px 32px;
-  }
-
-  .contact-form .btn-container {
-    margin: var(--zero);
   }
 }
 
@@ -348,16 +351,6 @@ input {
 
 /* add & edit contact dialog – desktop layout */
 @media (min-width: 951px) {
-  .contact-form {
-    justify-content: flex-start;
-    gap: var(--margin-medium);
-    padding: calc(var(--margin-medium) * 2) 32px var(--margin-medium);
-  }
-
-  .contact-form .btn-container {
-    margin: var(--zero);
-  }
-
   #contact-form .cancel-btn,
   #contact-form .create-contact-btn,
   #edit-contact-form .delete-contact-btn,

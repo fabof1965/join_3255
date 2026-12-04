@@ -7,6 +7,7 @@
   position: relative;
   width: var(--full);
   height: calc(100dvh - var(--header-height));
+  flex: 2 1 0;
 }
 
 @media (max-width: 950px) {
@@ -24,8 +25,7 @@
   justify-content: var(--center);
   background-color: var(--primary-color);
   color: var(--white-color);
-  margin: var(--zero) var(--padding-left-right) var(--zero)
-    var(--padding-left-right);
+  margin: var(--zero) var(--padding-left-right);
   anchor-name: --popover-anchor;
 }
 
@@ -137,6 +137,8 @@
 .contact-details {
   position: relative;
   width: var(--full);
+  flex: 3 1 0;
+  overflow-x: clip;
 }
 
 .detailed-contact {
@@ -149,26 +151,14 @@
   transform: translateX(100%);
   transition: transform 250ms ease-in-out;
   width: var(--full);
+  position: absolute;
+  inset: var(--zero);
+  height: calc(100dvh - var(--header-height));
+  background-color: var(--white-color);
 }
 
 .animation-right {
   transform: var(--slide-in);
-}
-
-@media (min-width: 951px) {
-  .contacts-section {
-    flex: 2 1 0;
-  }
-
-  .contact-details {
-    flex: 3 1 0;
-    overflow-x: clip;
-  }
-
-  .detailed-contact {
-    position: absolute;
-    inset: var(--zero);
-  }
 }
 
 .profile-badge-large {
@@ -203,21 +193,11 @@
   /* max-width: 350px; */
   white-space: normal;
   overflow-wrap: normal;
+  font-size: var(--contact-detail-name-font-size);
   hyphens: auto;
 }
 
-@media (min-width: 951px) {
-  #name-detail {
-    font-size: var(--contact-detail-name-font-size);
-  }
-}
-
 @media (max-width: 950px) {
-  .detailed-contact {
-    background-color: var(--white-color);
-    height: 100dvh;
-  }
-
   .detail-header {
     flex-direction: column-reverse;
   }
