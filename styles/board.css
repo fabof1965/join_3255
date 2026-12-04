@@ -5,7 +5,7 @@ body {
 .board-container {
   display: var(--flex);
   flex-direction: var(--column-direction);
-  gap: var(--gap-small);
+  gap: var(--gap-medium);
   flex: 1;
   min-width: 0;
   padding: var(--padding);
@@ -21,6 +21,7 @@ body {
 
   .board-container {
     padding: var(--padding);
+    margin-top: var(--margin-between-board-and-searchbar-mobile);
   }
 }
 
