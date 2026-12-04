@@ -55,7 +55,7 @@ body {
   align-items: var(--center);
   gap: var(--gap-large);
   width: var(--full);
-  margin-top: var(--padding-top-bottom);
+  margin-top: var(--margin-top-board-toolbar);
 }
 
 #task-search {
@@ -296,7 +296,7 @@ body {
 }
 
 .task-category {
-  padding: var(--padding-very-small);
+  padding: 4px 16px;
   color: var(--white-color);
   border-radius: 8px;
 }
