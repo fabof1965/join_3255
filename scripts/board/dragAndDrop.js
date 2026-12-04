@@ -81,6 +81,7 @@ async function dropTaskIntoTaskList(event) {
   const task = allTasks.find(({ id }) => id === taskCard.getAttribute("data-task-id"));
   renderEmptyTaskLists();
   changeTaskStatus(task, taskList.dataset.status);
+  taskCard.querySelector(".card-dropdown-menu").innerHTML = getCardMenuOptionsHtml(task.id, task.status);
   await patchData(`tasks/${task.id}`, { status: task.status });
 }
 
