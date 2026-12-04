@@ -101,26 +101,23 @@
   align-items: var(--center);
   gap: var(--gap-small);
   flex: 1;
-  min-height: 0;
+  min-height: var(--zero);
   overflow-y: auto;
 }
 
-.add-task-dialog .form-content {
-  justify-content: flex-start;
-}
-
-.add-task-dialog .form-content {
+.add-task-dialog .form-content, .add-task-form.edit-task .form-content {
   flex: 1;
-  min-height: 0;
+  min-height: var(--zero);
   height: auto;
   overflow-y: auto;
-  justify-content: space-between;
+  justify-content: flex-start;
+  margin-bottom: var(--zero);
 }
 
 .form-buttons {
   margin-left: auto;
   width: var(--full);
-  flex-shrink: 0;
+  flex-shrink: var(--zero);
 }
 
 .add-task-form.edit-task .btn-clear {
@@ -129,6 +126,13 @@
 
 .add-task-form.edit-task .form-buttons {
   width: unset;
+}
+
+@media (max-width: 950px) {
+  .add-task-dialog .form-buttons, .add-task-form.edit-task .form-buttons {
+    position: unset;
+    margin: unset;
+  }
 }
 
 .btn-create-task {

@@ -42,6 +42,8 @@
   .form-content {
     height: auto;
     overflow-y: visible;
+    gap: 8px;
+    margin-bottom: 60px;
   }
 }
 
@@ -102,7 +104,11 @@ textarea:focus-visible,
 
 @media (max-width: 950px) {
   .form-buttons {
-    margin-top: 16px;
+    background-color: var(--white-color);
+    margin: 16px 0;
+    position: fixed;
+    bottom: 10dvh;
+    width: var(--full);
   }
 }
 
@@ -497,4 +503,14 @@ input[type="checkbox"] {
   padding: var(--zero);
   accent-color: var(--primary-color);
   cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  -webkit-appearance: none;
+  appearance: none;
+  border: var(--none-attribute);
+  background-image: url("../assets/icons/checkbox_checked.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
