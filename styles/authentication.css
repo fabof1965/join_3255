@@ -213,6 +213,12 @@
   margin-top: 16px;
 }
 
+#checkbox-container > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 #signup-btn-container {
   display: var(--none-attribute);
   width: var(--full);
