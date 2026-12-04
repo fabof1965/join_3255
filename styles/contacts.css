@@ -192,7 +192,7 @@
   height: var(--contact-detail-badge-dimensions);
   flex-shrink: var(--zero);
   font-size: var(--contact-detail-badge-font-size);
-  border: 2px solid var(--white-color);
+  border: 3px solid var(--white-color);
   box-shadow: 2px 2px 4px 2px rgba(0, 0, 0, 0.32);
 }
 
