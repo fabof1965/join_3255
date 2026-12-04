@@ -91,11 +91,11 @@ dialog[open]::backdrop {
 }
 
 .dialog-headline {
-  font-size: var(--large-font-size);
+  font-size: var(--contact-dialog-headline-font-size);
 }
 
 .dialog-subheading {
-  font-size: var(--small-font-size);
+  font-size: var(--contact-dialog-subheading-font-size);
 }
 
 .close-dialog-button {
@@ -174,7 +174,6 @@ dialog[open]::backdrop {
     max-height: none;
     margin: var(--zero);
     border-radius: var(--dialog-border-radius);
-    overflow-y: auto;
   }
 
   .dialog-header {
@@ -184,7 +183,7 @@ dialog[open]::backdrop {
     height: clamp(200px, 35dvh, 320px);
     min-height: unset;
     max-height: none;
-    padding-bottom: 60px;
+    z-index: 9999;
   }
 
   .logo-header {
@@ -193,15 +192,19 @@ dialog[open]::backdrop {
 
   .dialog-main {
     position: relative;
-    flex: 1 0 auto;
+    flex: 1 1 0;
+    min-height: 0;
     margin-top: -60px;
     padding-top: var(--zero);
-    overflow: visible;
+    overflow-y: auto;
   }
 
   .badge-image-container,
   .edit-badge-image-container {
     border: 3px solid var(--white-color);
+    position: sticky;
+    top: var(--zero);
+    z-index: 10000;
   }
 }
 
@@ -254,7 +257,7 @@ dialog[open]::backdrop {
   overflow-y: visible;
   justify-content: flex-start;
   gap: var(--margin-medium);
-  padding: calc(var(--margin-medium) * 2) 32px var(--margin-medium);
+  padding: 35px;
 }
 
 .contact-form .btn-container {
@@ -264,8 +267,7 @@ dialog[open]::backdrop {
 @media (max-width: 950px) {
   .contact-form {
     justify-content: flex-start;
-    gap: 32px;
-    padding: var(--zero) 16px 32px;
+    padding: var(--zero) 16px;
   }
 }
 
@@ -304,7 +306,8 @@ input {
 
 .cancel-btn,
 .create-contact-btn,
-.delete-contact-btn {
+.delete-contact-btn,
+.save-edited-contact-btn {
   display: var(--flex);
   justify-content: var(--center);
   align-items: var(--center);
@@ -314,6 +317,22 @@ input {
   font-size: var(--small-font-size);
   padding: 16px 10px;
   border: var(--guest-login-button-border);
+
+    /* font-size: var(--medium-font-size);
+    height: 58px;
+    padding: 0 16px; */
+
+}
+
+.cancel-btn,
+.delete-contact-btn {
+  min-width: 104px;
+}
+
+.create-contact-btn,
+.save-edited-contact-btn {
+  min-width: 170px;
+  gap: 24px;
 }
 
 @media (max-width: 950px) {
@@ -347,29 +366,6 @@ input {
 .delete-contact-btn:focus-visible {
   color: var(--primary-color);
   border-color: var(--primary-color);
-}
-
-/* add & edit contact dialog – desktop layout */
-@media (min-width: 951px) {
-  #contact-form .cancel-btn,
-  #contact-form .create-contact-btn,
-  #edit-contact-form .delete-contact-btn,
-  #edit-contact-form .save-edited-contact-btn {
-    font-size: var(--medium-font-size);
-    height: 58px;
-    padding: 0 16px;
-  }
-
-  #contact-form .cancel-btn,
-  #edit-contact-form .delete-contact-btn {
-    min-width: 104px;
-  }
-
-  #contact-form .create-contact-btn,
-  #edit-contact-form .save-edited-contact-btn {
-    min-width: 170px;
-    gap: 24px;
-  }
 }
 
 .cancel-btn:hover,
