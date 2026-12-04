@@ -49,6 +49,7 @@
     z-index: 9999;
   }
 }
+
 .auth-btn {
   background-color: var(--primary-color);
   color: white;

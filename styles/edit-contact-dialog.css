@@ -1,0 +1,28 @@
+.edit-contact-dialog {
+  border-radius: var(--dialog-left-edge-border-radius);
+  right: auto;
+  left: var(--zero);
+  transform: translateX(-100%);
+  box-shadow: var(--login-box-shadow);
+}
+
+.edit-contact-dialog[open] {
+  display: var(--flex);
+  border-radius: var(--dialog-left-edge-border-radius);
+  transform: translateX(var(--zero));
+
+  @starting-style {
+    transform: translateX(-100%);
+  }
+}
+
+.edit-badge-image-container .profile-badge-text {
+  font-size: var(--large-font-size);
+}
+
+@media (max-width: 950px) {
+  .edit-badge-image-container .profile-badge-text {
+    font-size: var(--contact-dialog-badge-font-size-mobile);
+  }
+}
+

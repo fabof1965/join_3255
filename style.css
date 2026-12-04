@@ -34,6 +34,11 @@ input[type="checkbox"]:checked {
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color);
+  flex-shrink: var(--zero);
+  cursor: pointer;
 }
 
 .main-layout {

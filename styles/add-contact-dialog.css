@@ -36,24 +36,6 @@ dialog {
   }
 }
 
-.edit-contact-dialog {
-  border-radius: var(--dialog-left-edge-border-radius);
-  right: auto;
-  left: var(--zero);
-  transform: translateX(-100%);
-  box-shadow: var(--login-box-shadow);
-}
-
-.edit-contact-dialog[open] {
-  display: var(--flex);
-  border-radius: var(--dialog-left-edge-border-radius);
-  transform: translateX(var(--zero));
-
-  @starting-style {
-    transform: translateX(-100%);
-  }
-}
-
 @media (max-width: 950px) {
   .add-contact-dialog, .edit-contact-dialog:open {
     border-radius: var(--dialog-border-radius);
@@ -153,16 +135,6 @@ dialog[open]::backdrop {
   width: 60%;
 }
 
-.edit-badge-image-container .profile-badge-text {
-  font-size: var(--large-font-size);
-}
-
-@media (max-width: 950px) {
-  .edit-badge-image-container .profile-badge-text {
-    font-size: var(--contact-dialog-badge-font-size-mobile);
-  }
-}
-
 @media (max-width: 950px) {
   .add-contact-dialog, .edit-contact-dialog {
     top: var(--header-height);
@@ -223,17 +195,17 @@ dialog[open]::backdrop {
     right: auto;
   }
 
-  .edit-contact-dialog {
-    right: 50%;
-    left: auto;
-  }
-
   .add-contact-dialog[open] {
     transform: translateX(-50%);
 
     @starting-style {
       transform: translateX(100%);
     }
+  }
+
+  .edit-contact-dialog {
+    right: 50%;
+    left: auto;
   }
 
   .edit-contact-dialog[open] {
@@ -268,6 +240,11 @@ dialog[open]::backdrop {
   .contact-form {
     justify-content: flex-start;
     padding: var(--zero) 16px;
+  }
+
+  .contact-form .btn-container {
+    margin: 0;
+    margin-bottom: 32px;
   }
 }
 
@@ -315,12 +292,8 @@ input {
   border-radius: var(--element-design-border-radius);
   color: var(--guest-login-button-text-color);
   font-size: var(--small-font-size);
-  padding: 16px 10px;
+  padding: calc(var(--padding-small) + 2px) var(--padding-small);
   border: var(--guest-login-button-border);
-
-    /* font-size: var(--medium-font-size);
-    height: 58px;
-    padding: 0 16px; */
 
 }
 
@@ -331,7 +304,7 @@ input {
 
 .create-contact-btn,
 .save-edited-contact-btn {
-  min-width: 170px;
+  min-width: 130px;
   gap: 24px;
 }
 
@@ -359,7 +332,7 @@ input {
 
 .delete-contact-btn {
   background-color: var(--white-color);
-  padding: 16px 16px;
+  padding: calc(var(--padding-small) + 2px) var(--padding-small);
 }
 
 .delete-contact-btn:hover,
