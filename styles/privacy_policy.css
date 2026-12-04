@@ -1,7 +1,3 @@
-body {
-  overflow: hidden;
-}
-
 h1{
   font-size: var(--legalpages-heading);
 }
@@ -12,12 +8,12 @@ h2 {
 }
 
 .privacy-policy-content {
+  flex: 1;
+  min-width: var(--zero);
   display: var(--flex);
   flex-direction: var(--column-direction);
   gap: var(--gap-medium);
   padding: var(--padding);
-  overflow-y: auto;
-  height: 100dvh;
 }
 
 .privacy-policy-header {
