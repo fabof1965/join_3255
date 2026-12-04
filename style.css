@@ -83,7 +83,7 @@ button {
 }
 
 button,
-input,
+input:not([type="checkbox"]),
 select,
 textarea {
   font-family: "Open Sans", sans-serif;
