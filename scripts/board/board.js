@@ -67,14 +67,14 @@ function getCategoryClass(category) {
 function getUserInitials(assignedUsers, maxShownUsers) {
   if (!assignedUsers) return "";
   let userBadgesHTML = "";
-  for(let indexUserName = 0; indexUserName < assignedUsers.length; indexUserName++) {
+  for (let indexUserName = 0; indexUserName < assignedUsers.length; indexUserName++) {
     const assignedUserName = assignedUsers[indexUserName];
-    if((indexUserName + 1) <= maxShownUsers)
+    if ((indexUserName + 1) <= maxShownUsers)
       userBadgesHTML += getUserBadgeTemplate(getInitials(assignedUserName).toUpperCase());
 
-    if((indexUserName + 1) === maxShownUsers) {
+    if ((indexUserName + 1) === maxShownUsers) {
       const otherUserNumber = assignedUsers.length - (indexUserName + 1);
-      if(otherUserNumber > 0)
+      if (otherUserNumber > 0)
         userBadgesHTML += getUserBadgeTemplate("+" + otherUserNumber);
       break;
     }
@@ -83,16 +83,15 @@ function getUserInitials(assignedUsers, maxShownUsers) {
 }
 
 /**
- * Creates the HTML for a task's subtask progress.
+ * @description Creates the HTML for a task's subtask progress.
  * @param {{completed: number, total: number}|undefined} subtasks - Subtask counts.
  * @returns {string} Progress HTML.
  */
 function getSubtaskDataProgressHtml(subtasks, id) {
-  if (!subtasks) return getSubtaskProgressTemplate(0, 0, 0, id);
+  if (!subtasks || subtasks.length === 0) return "";
   const totalSubtasks = subtasks.length;
   const completedSubtasks = countCompletedSubtasks(subtasks);
   let progress = (completedSubtasks / totalSubtasks) * 100;
-  if (isNaN(progress)) progress = 0;
   return getSubtaskProgressTemplate(completedSubtasks, progress, totalSubtasks, id);
 }
 
