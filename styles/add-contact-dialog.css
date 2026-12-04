@@ -5,7 +5,7 @@ dialog {
   border: var(--none-attribute);
   height: 100dvh;
   min-height: unset;
-  max-height: 100dvh;
+  max-height: 920px;
   width: var(--full);
   max-width: 500px;
   position: fixed;

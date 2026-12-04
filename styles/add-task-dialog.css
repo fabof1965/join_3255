@@ -11,7 +11,7 @@
   right: var(--zero);
   top: var(--zero);
   bottom: var(--zero);
-  max-height: 100dvh;
+  max-height: 920px;
   left: auto;
   border-radius: var(--dialog-right-edge-border-radius);
   box-shadow: var(--login-box-shadow);
