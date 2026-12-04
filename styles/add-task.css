@@ -482,7 +482,11 @@ textarea:focus-visible,
 }
 
 .selected-contact-badge {
-  flex: 0 0 var(--small-user-badge-width);
+  flex: 0 0 var(--assigned-user-badge-dimensions);
+  width: var(--assigned-user-badge-dimensions);
+  height: var(--assigned-user-badge-dimensions);
+  font-size: var(--assigned-user-badge-font-size);
+  box-sizing: border-box;
 }
 
 input[type="checkbox"] {

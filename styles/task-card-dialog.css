@@ -161,6 +161,13 @@
   gap: 4px;
 }
 
+.task-card-dialog-users .profile-badge {
+  width: var(--assigned-user-badge-dimensions);
+  height: var(--assigned-user-badge-dimensions);
+  font-size: var(--assigned-user-badge-font-size);
+  box-sizing: border-box;
+}
+
 .task-card-dialog-users span:not(.profile-badge) {
   padding-left: 16px;
 }

@@ -78,6 +78,10 @@
 
   /*contacts and user badge*/
   --small-user-badge-width: 35px;
+  --task-card-badge-dimensions: 42px;
+  --task-card-badge-font-size: 14px;
+  --assigned-user-badge-dimensions: 32px;
+  --assigned-user-badge-font-size: 16px;
   --small-contact-badge-width: clamp(50px, calc(47.143px + 0.893vw), 60px);
   --large-profile-badge-dimensions: clamp(40px, calc(28.571px + 3.571vw), 80px);
   --contact-detail-badge-dimensions: 120px;

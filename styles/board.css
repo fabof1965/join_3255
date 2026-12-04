@@ -389,6 +389,12 @@ body {
  min-height: 40px;
 }
 
+.assigned-users .profile-badge {
+  width: var(--task-card-badge-dimensions);
+  height: var(--task-card-badge-dimensions);
+  font-size: var(--task-card-badge-font-size);
+}
+
 .profile-badge:not(:first-child){
   margin-left: clamp(-16px, calc(-17.714px + 0.536vw), -10px);
 }
