@@ -332,6 +332,7 @@ body {
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: break-word;
+  font-size: max(16px);
 }
 
 .task-content p {

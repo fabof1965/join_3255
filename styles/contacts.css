@@ -269,6 +269,7 @@
   display: var(--flex);
   gap: var(--gap-large);
   align-items: var(--center);
+  flex-wrap: wrap;
 }
 
 .edit,
